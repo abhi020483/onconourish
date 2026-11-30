@@ -18,6 +18,10 @@
 .est-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;font-style:italic;}
 @media (max-width:720px){
   .appbar-in{flex-wrap:wrap;}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .tile{padding:12px 10px;min-width:0;}
+  .tile .tn{font-size:24px;}
+  .tile .tr{font-size:11px;overflow-wrap:anywhere;}
   .country-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media print{.appbar,.disclaimer-strip .in svg{display:none;}}

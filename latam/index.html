@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OncoNourish LATAM — Nutrición prescrita por el clínico para pacientes oncológicos</title>
+<meta name="description" content="OncoNourish LATAM: nutrición de soporte prescrita por el clínico para pacientes oncológicos en México, Colombia, Argentina, Perú y Brasil. Demo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #0e5945;
+    --green-deep: #093c2e;
+    --green-700: #14624d;
+    --sage: #6fb89c;
+    --sage-soft: #a9d3c1;
+    --clay: #cf7d4f;
+    --clay-deep: #b5642f;
+    --ink: #16241f;
+    --ink-soft: #41544c;
+    --muted: #6c7d75;
+    --paper: #f6f8f4;
+    --paper-warm: #f1f4ec;
+    --card: #ffffff;
+    --mint: #e8f1ea;
+    --mint-deep: #d8e9df;
+    --line: #dde6df;
+    --line-strong: #c8d4cb;
+    --amber-bg: #f7ecd6;
+    --amber-ink: #976219;
+    --amber-line: #e6d2a8;
+    --shadow-sm: 0 1px 2px rgba(9,60,46,.05), 0 1px 1px rgba(9,60,46,.04);
+    --shadow-md: 0 18px 40px -24px rgba(9,60,46,.28), 0 4px 12px -8px rgba(9,60,46,.16);
+    --shadow-lg: 0 40px 80px -40px rgba(9,60,46,.38), 0 8px 24px -12px rgba(9,60,46,.18);
+    --maxw: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 { font-family: "Newsreader", Georgia, serif; font-weight: 500; letter-spacing: -.01em; margin: 0; color: var(--ink); }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 40px; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--sage); display: inline-block; }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(246,248,244,.82);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background .3s;
+  }
+  header.nav.scrolled { border-bottom-color: var(--line); background: rgba(246,248,244,.92); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: "Newsreader", serif; font-weight: 600; font-size: 22px; letter-spacing: -.02em; }
+  .brand .mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(150deg, var(--green) 0%, var(--green-deep) 100%);
+    display: grid; place-items: center; box-shadow: var(--shadow-sm);
+    flex: none;
+  }
+  .brand .mark svg { width: 18px; height: 18px; }
+  .brand b { color: var(--green); font-weight: 600; }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a { font-size: 14.5px; color: var(--ink-soft); font-weight: 500; transition: color .2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 9px 18px; border-radius: 999px;
+    background: var(--green); color: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s, background .2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+  .nav-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: 78px 0 40px; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 82% 8%, rgba(111,184,156,.20), transparent 70%),
+      radial-gradient(50% 45% at 6% 30%, rgba(207,125,79,.10), transparent 70%);
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 67px); line-height: 1.02; margin: 22px 0 0; letter-spacing: -.025em; }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero .lede { font-size: 19px; color: var(--ink-soft); margin-top: 22px; max-width: 36ch; }
+  .hero-cta { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 999px;
+    cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; border: none;
+  }
+  .btn-primary { background: var(--green); color: #fff; box-shadow: var(--shadow-md); }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--green-deep); }
+  .btn-ghost { background: transparent; color: var(--green); border: 1px solid var(--line-strong); }
+  .btn-ghost:hover { border-color: var(--green); background: var(--mint); }
+  .btn svg { width: 16px; height: 16px; }
+
+  .disclaimer-chip {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12.5px; color: var(--amber-ink); font-weight: 500;
+    background: var(--amber-bg); border: 1px solid var(--amber-line);
+    padding: 7px 14px; border-radius: 999px; margin-top: 26px;
+  }
+  .disclaimer-chip svg { width: 14px; height: 14px; flex: none; }
+
+  /* hero product card */
+  .hero-card-stack { position: relative; }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow-lg); padding: 22px; position: relative; z-index: 2;
+  }
+  .chart-card .cc-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .cc-patient { display: flex; align-items: center; gap: 11px; }
+  .cc-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--mint-deep); color: var(--green); display: grid; place-items: center; font-family: "Newsreader", serif; font-weight: 600; font-size: 16px; }
+  .cc-name { font-weight: 600; font-size: 15px; }
+  .cc-sub { font-size: 12px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+  .badge-approved { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: var(--mint); border: 1px solid var(--sage-soft); padding: 5px 9px; border-radius: 7px; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+  .badge-approved::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+  .cc-targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .target { background: var(--paper-warm); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .target .t-num { font-family: "Newsreader", serif; font-size: 25px; font-weight: 600; color: var(--green); line-height: 1; }
+  .target .t-num small { font-size: 12px; font-family: "IBM Plex Mono", monospace; color: var(--muted); font-weight: 400; }
+  .target .t-label { font-size: 11px; color: var(--muted); margin-top: 5px; text-transform: uppercase; letter-spacing: .05em; font-family: "IBM Plex Mono", monospace; }
+
+  .cc-section-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 9px; display: flex; align-items: center; gap: 7px; }
+  .cc-section-label .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 12.5px; padding: 5px 11px; border-radius: 8px; font-weight: 500; }
+  .chip.fav { background: var(--mint); color: var(--green-deep); border: 1px solid var(--mint-deep); }
+  .chip.avoid { background: #fbeee8; color: var(--clay-deep); border: 1px solid #f1d8ca; }
+  .chip.avoid::before { content: "−"; margin-right: 4px; opacity:.7; }
+  .chip.fav::before { content: "+"; margin-right: 4px; opacity:.7; }
+
+  .float-tag {
+    position: absolute; z-index: 3; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; box-shadow: var(--shadow-md); padding: 11px 13px; display: flex; gap: 10px; align-items: center;
+  }
+  .float-tag .ft-ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+  .float-tag .ft-t { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .float-tag .ft-s { font-size: 11px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+  .float-why { top: -22px; left: -34px; }
+  .float-why .ft-ico { background: var(--mint); color: var(--green); }
+  .float-rule { bottom: -24px; right: -28px; }
+  .float-rule .ft-ico { background: var(--amber-bg); color: var(--amber-ink); }
+
+  /* ---------- trust strip ---------- */
+  .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-warm); margin-top: 56px; }
+  .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; flex-wrap: wrap; }
+  .trust-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .trust-items { display: flex; gap: 30px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+  .trust-item svg { width: 17px; height: 17px; color: var(--green); flex: none; }
+
+  /* ---------- section scaffolding ---------- */
+  section.block { padding: 96px 0; position: relative; }
+  .sec-head { max-width: 660px; margin-bottom: 52px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .sec-head h2 { font-size: clamp(31px, 3.8vw, 45px); line-height: 1.07; margin-top: 16px; }
+  .sec-head h2 em { font-style: italic; color: var(--green); }
+  .sec-head p { color: var(--ink-soft); font-size: 18px; margin-top: 16px; }
+
+  /* ---------- positioning ---------- */
+  .pos { background: var(--green-deep); color: #eaf3ee; position: relative; overflow: hidden; }
+  .pos::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(50% 60% at 88% 0%, rgba(111,184,156,.22), transparent 65%); }
+  .pos .wrap { position: relative; z-index: 1; }
+  .pos .eyebrow { color: var(--sage-soft); }
+  .pos .eyebrow::before { background: var(--sage); }
+  .pos h2 { color: #fff; }
+  .pos h2 em { color: var(--sage-soft); }
+  .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .pos-quote { font-family: "Newsreader", serif; font-size: clamp(27px,3.2vw,38px); line-height: 1.22; color: #fff; letter-spacing: -.01em; }
+  .pos-quote .hl { color: var(--sage-soft); font-style: italic; }
+  .pos-claims { display: grid; gap: 14px; }
+  .claim { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
+  .claim .ci { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+  .claim.yes .ci { background: rgba(111,184,156,.22); color: var(--sage-soft); }
+  .claim.no .ci { background: rgba(207,125,79,.20); color: #e7a577; }
+  .claim h4 { color: #fff; font-family: "IBM Plex Sans", sans-serif; font-size: 15px; font-weight: 600; }
+  .claim p { font-size: 13.5px; color: #b9cec5; margin-top: 3px; }
+
+  /* ---------- how it works ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .flow-step { padding: 0 26px; position: relative; }
+  .flow-step:not(:last-child)::after {
+    content:""; position: absolute; top: 26px; right: -1px; width: 1px; height: calc(100% - 26px);
+    background: var(--line);
+  }
+  .flow-num {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+    display: grid; place-items: center; margin-bottom: 20px; box-shadow: var(--shadow-sm); position: relative;
+  }
+  .flow-num span { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); position: absolute; top: 7px; left: 9px; }
+  .flow-num svg { width: 24px; height: 24px; color: var(--green); }
+  .flow-actor { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--clay-deep); font-weight: 500; }
+  .flow-step h3 { font-size: 21px; margin: 7px 0 9px; }
+  .flow-step p { font-size: 14.5px; color: var(--ink-soft); }
+  .flow-gate { margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-family: "IBM Plex Mono", monospace; color: var(--green); background: var(--mint); border: 1px solid var(--mint-deep); padding: 4px 10px; border-radius: 7px; }
+  .flow-gate svg { width: 13px; height: 13px; }
+
+  /* ---------- profile ---------- */
+  .profile { background: var(--paper-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .pcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--sage-soft); }
+  .pcard .pico { width: 40px; height: 40px; border-radius: 11px; background: var(--mint); color: var(--green); display: grid; place-items: center; margin-bottom: 15px; }
+  .pcard .pico svg { width: 21px; height: 21px; }
+  .pcard h4 { font-size: 18px; margin-bottom: 6px; }
+  .pcard p { font-size: 14px; color: var(--ink-soft); }
+  .pcard .ptags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .ptag { font-size: 11.5px; font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); background: var(--paper-warm); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
+
+  .scope-note { margin-top: 28px; display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--clay); border-radius: 14px; }
+  .scope-note .sn-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--clay-deep); flex: none; }
+  .scope-note .sn-body { font-size: 14.5px; color: var(--ink-soft); }
+  .scope-note .sn-body strong { color: var(--ink); }
+
+  /* ---------- engine ---------- */
+  .engine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .layer { border-radius: 20px; padding: 30px; position: relative; overflow: hidden; }
+  .layer-rules { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .layer-llm { background: linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%); color: #eaf3ee; }
+  .layer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; padding: 5px 11px; border-radius: 999px; display: inline-block; }
+  .layer-rules .layer-tag { background: var(--mint); color: var(--green); border: 1px solid var(--mint-deep); }
+  .layer-llm .layer-tag { background: rgba(255,255,255,.14); color: #eaf3ee; }
+  .layer h3 { font-size: 25px; margin: 16px 0 10px; }
+  .layer-llm h3 { color: #fff; }
+  .layer > p { font-size: 14.5px; color: var(--ink-soft); }
+  .layer-llm > p { color: #c2d6cc; }
+  .rule-snippet { margin-top: 18px; background: #0d211b; border-radius: 13px; padding: 16px 18px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.7; color: #cfe3d8; overflow-x: auto; }
+  .rule-snippet .k { color: var(--sage-soft); }
+  .rule-snippet .s { color: #e7b98c; }
+  .rule-snippet .c { color: #6f8a7f; }
+  .llm-list { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+  .llm-list li { display: flex; gap: 11px; font-size: 14px; align-items: flex-start; color: #d6e6dd; }
+  .llm-list li svg { width: 16px; height: 16px; color: var(--sage-soft); flex: none; margin-top: 2px; }
+
+  .trace { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; padding: 20px 24px; }
+  .trace-flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .trace-node { font-family: "IBM Plex Mono", monospace; font-size: 12px; padding: 7px 12px; border-radius: 9px; background: var(--paper-warm); border: 1px solid var(--line); color: var(--ink-soft); white-space: nowrap; }
+  .trace-node.hl { background: var(--mint); border-color: var(--sage-soft); color: var(--green-deep); }
+  .trace-arrow { color: var(--sage); flex: none; }
+  .trace-arrow svg { width: 18px; height: 18px; display:block; }
+  .trace-cap { font-size: 13.5px; color: var(--ink-soft); }
+  .trace-cap strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- outputs ---------- */
+  .outputs { background: var(--green-deep); color: #eaf3ee; }
+  .outputs .eyebrow { color: var(--sage-soft); }
+  .outputs .eyebrow::before { background: var(--sage); }
+  .outputs h2 { color: #fff; }
+  .outputs h2 em { color: var(--sage-soft); }
+  .outputs .sec-head p { color: #b9cec5; }
+  .out-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .out-panel { background: var(--paper); color: var(--ink); border-radius: 20px; padding: 8px; box-shadow: var(--shadow-lg); }
+  .out-window { background: var(--card); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+  .out-bar { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid var(--line); background: var(--paper-warm); }
+  .out-bar .ob-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 9px; }
+  .out-bar .ob-title svg { width: 16px; height: 16px; color: var(--green); }
+  .out-bar .ob-pdf { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .out-body { padding: 20px; }
+  .out-caption { padding: 16px 8px 8px; }
+  .out-caption h3 { font-size: 22px; color: var(--ink); }
+  .out-caption p { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+  .outputs .out-caption h3 { color: #fff; }
+  .outputs .out-caption p { color: #b9cec5; }
+  .outputs .out-caption { padding: 18px 6px 6px; }
+
+  .macro-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+  .macro { background: var(--paper-warm); border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; }
+  .macro .m-n { font-family: "Newsreader", serif; font-size: 21px; font-weight: 600; color: var(--green); line-height: 1; }
+  .macro .m-l { font-size: 10.5px; color: var(--muted); margin-top: 4px; font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+  .dl-row { display: flex; gap: 12px; }
+  .dl-col { flex: 1; }
+  .dl-col h5 { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+  .dl-col.fav h5 { color: var(--green); }
+  .dl-col.avoid h5 { color: var(--clay-deep); }
+  .dl-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .dl-col li { font-size: 13px; color: var(--ink-soft); display: flex; gap: 7px; align-items: baseline; }
+  .dl-col li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none; transform: translateY(-1px); }
+  .dl-col.fav li::before { background: var(--sage); }
+  .dl-col.avoid li::before { background: var(--clay); }
+
+  .meal { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .meal:last-child { border-bottom: none; }
+  .meal-time { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--clay-deep); width: 64px; flex: none; padding-top: 2px; text-transform: uppercase; letter-spacing: .03em; }
+  .meal-main { flex: 1; }
+  .meal-main h6 { font-size: 14.5px; margin: 0 0 2px; font-family: "IBM Plex Sans", sans-serif; font-weight: 600; }
+  .meal-main p { font-size: 12.5px; color: var(--muted); }
+  .meal-kcal { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-soft); flex: none; padding-top: 2px; }
+
+  /* ---------- safety ---------- */
+  .safety-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .safety-list { display: grid; gap: 14px; }
+  .srow { display: flex; gap: 16px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; transition: border-color .25s, box-shadow .25s; }
+  .srow:hover { border-color: var(--sage-soft); box-shadow: var(--shadow-sm); }
+  .srow .si { width: 38px; height: 38px; border-radius: 10px; background: var(--mint); color: var(--green); display: grid; place-items: center; flex: none; }
+  .srow .si svg { width: 20px; height: 20px; }
+  .srow h4 { font-family: "IBM Plex Sans", sans-serif; font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
+  .srow p { font-size: 14px; color: var(--ink-soft); }
+  .safety-aside { position: sticky; top: 90px; }
+  .disclaimer-card { background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 18px; padding: 28px; }
+  .disclaimer-card .dc-ico { width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--amber-ink); display: grid; place-items: center; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+  .disclaimer-card .dc-ico svg { width: 24px; height: 24px; }
+  .disclaimer-card h3 { font-size: 22px; color: var(--amber-ink); margin-bottom: 10px; }
+  .disclaimer-card p { font-size: 14px; color: #7d5417; line-height: 1.6; }
+  .disclaimer-card .dc-rule { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--amber-line); font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--amber-ink); letter-spacing: .02em; }
+
+  /* ---------- CTA ---------- */
+  .cta { text-align: center; padding: 110px 0; }
+  .cta h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; }
+  .cta h2 em { font-style: italic; color: var(--green); }
+  .cta p { font-size: 19px; color: var(--ink-soft); max-width: 46ch; margin: 20px auto 0; }
+  .cta .hero-cta { justify-content: center; margin-top: 36px; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--green-deep); color: #b9cec5; padding: 56px 0 30px; }
+  .cobrand { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cobrand-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #7fa394; }
+  .cobrand-logo { height: 30px; width: auto; max-width: 220px; display: block; }
+  .cobrand-label a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .foot-brand { max-width: 320px; }
+  .foot-brand .brand { color: #fff; }
+  .foot-brand .brand b { color: var(--sage-soft); }
+  .foot-brand p { font-size: 13.5px; margin-top: 14px; color: #9fb8ad; }
+  .foot-cols { display: flex; gap: 60px; flex-wrap: wrap; }
+  .foot-col h5 { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--sage-soft); margin-bottom: 14px; font-weight: 500; }
+  .foot-col a { display: block; font-size: 14px; color: #c2d6cc; margin-bottom: 9px; transition: color .2s; }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 24px; font-size: 12.5px; color: #8aa79b; }
+  .foot-bottom .mono { font-size: 11.5px; }
+
+  /* ---------- reveal ---------- */
+  .reveal { transition: opacity .7s cubic-bezier(.16,.84,.44,1), transform .7s cubic-bezier(.16,.84,.44,1); }
+  html.anim .reveal { opacity: 0; transform: translateY(26px); }
+  html.anim .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+
+  @media (prefers-reduced-motion: reduce) { html.anim .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .hero-grid, .pos-grid, .engine-grid, .out-grid, .safety-grid { grid-template-columns: 1fr; }
+    .hero-card-stack { margin-top: 36px; max-width: 460px; }
+    .flow { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
+    .flow-step:nth-child(2)::after { display: none; }
+    .profile-grid { grid-template-columns: repeat(2, 1fr); }
+    .safety-aside { position: static; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: grid; }
+    section.block { padding: 68px 0; }
+    .flow { grid-template-columns: 1fr; }
+    .flow-step { padding: 0 0 0 0; }
+    .flow-step::after { display: none !important; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .macro-row, .cc-targets { grid-template-columns: repeat(3,1fr); }
+    .float-why { left: -10px; top: -16px; }
+    .float-rule { right: -6px; }
+    .trace { grid-template-columns: 1fr; }
+  }
+</style>
+<style>
+  /* ---------- LATAM additions ---------- */
+  .brand .latam-pill{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;font-weight:600;color:var(--clay-deep);background:#fbeee8;border:1px solid #f1d8ca;padding:2px 7px;border-radius:6px;}
+  footer .brand .latam-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e7b98c;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang-toggle{display:flex;gap:3px;background:var(--mint);border:1px solid var(--mint-deep);border-radius:999px;padding:3px;}
+  .lang-toggle button{border:none;background:transparent;font:600 12.5px "IBM Plex Sans",sans-serif;color:var(--ink-soft);padding:6px 11px;border-radius:999px;cursor:pointer;}
+  .lang-toggle button.on{background:#fff;color:var(--green);box-shadow:var(--shadow-sm);}
+  .country-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,box-shadow .25s;}
+  .ccard:hover,.ccard.sel{border-color:var(--sage-soft);box-shadow:var(--shadow-md);}
+  .ccard header{display:flex;align-items:center;gap:10px;}
+  .ccard .cflag{font-size:26px;line-height:1;}
+  .ccard h4{font-size:20px;flex:1;}
+  .ccard .clang{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--green);background:var(--mint);border:1px solid var(--mint-deep);padding:3px 8px;border-radius:6px;}
+  .ccard dl{margin:0;display:grid;gap:4px;font-size:13px;}
+  .ccard dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+  .ccard dd{margin:0;color:var(--ink-soft);line-height:1.45;}
+  .ccard .csm{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:13.5px;}
+  .tier{font-size:11px;margin-left:4px;}
+  .tier-primary{color:var(--green);} .tier-snippet{color:var(--amber-ink);} .tier-unverified{color:var(--clay-deep);}
+  .tier-legend{grid-column:1/-1;font-size:12.5px;color:var(--muted);}
+  .refs{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+  .refs h5{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 10px;}
+  .refs ol{margin:0;padding-left:18px;display:grid;gap:7px;font-size:12.5px;color:var(--ink-soft);line-height:1.45;}
+  @media (max-width:1100px){ .nav-links{gap:20px;} .nav-links a{font-size:13.5px;} }
+  @media (max-width:1000px){ .nav-links{display:none;} }
+  @media (max-width:720px){ .nav-cta{display:none;} .country-cards{grid-template-columns:1fr;} .float-why{display:none;} }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c4.5-3 7-6.5 7-10.5C19 6.4 16.6 4 13.8 4 12.9 4 12 4.4 12 4.4S11.1 4 10.2 4C7.4 4 5 6.4 5 10.5 5 14.5 7.5 18 12 21Z" fill="#fff"/><path d="M12 21V8" stroke="#0e5945" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12c1.6 0 2.8-1.1 3-2.6" stroke="#0e5945" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </span>
+      <span>Onco<b>Nourish</b></span><span class="latam-pill">LATAM</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#approach" data-k="nav_approach"></a>
+      <a href="#how" data-k="nav_how"></a>
+      <a href="#countries" data-k="nav_countries"></a>
+      <a href="#engine" data-k="nav_engine"></a>
+      <a href="#safety" data-k="nav_safety"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es">ES</button><button type="button" data-lang="pt">PT</button>
+      </div>
+      <a href="tool.html" class="nav-cta js-tool" data-k="nav_cta"></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal" data-k="hero_eyebrow"></span>
+      <h1 class="reveal d1" data-k="hero_h1"></h1>
+      <p class="lede reveal d2" data-k="hero_lede"></p>
+      <div class="hero-cta reveal d3">
+        <a href="tool.html" class="btn btn-primary js-tool"><span data-k="hero_cta"></span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#countries" class="btn btn-ghost" data-k="hero_cta2"></a>
+      </div>
+      <div class="disclaimer-chip reveal d4">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-k="hero_disclaimer"></span>
+      </div>
+    </div>
+
+    <div class="hero-card-stack reveal d2">
+      <div class="float-tag float-why">
+        <span class="ft-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 16.5h5M10 19.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><div class="ft-t" data-k="float_why"></div><div class="ft-s">ESPEN · ASCO · BRASPEN</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="cc-head">
+          <div class="cc-patient">
+            <div class="cc-avatar">MG</div>
+            <div>
+              <div class="cc-name">María G. 🇲🇽</div>
+              <div class="cc-sub" data-k="card_sub"></div>
+            </div>
+          </div>
+          <span class="badge-approved" data-k="card_approved"></span>
+        </div>
+        <div class="cc-targets">
+          <div class="target"><div class="t-num"><span class="js-num" data-n="1.5" data-d="1"></span><small> g/kg</small></div><div class="t-label" data-k="card_protein"></div></div>
+          <div class="target"><div class="t-num">1650<small> kcal</small></div><div class="t-label" data-k="card_energy"></div></div>
+          <div class="target"><div class="t-num"><span class="js-num" data-n="1.85" data-d="1"></span><small> L</small></div><div class="t-label" data-k="card_fluids"></div></div>
+        </div>
+        <div class="cc-section-label"><span class="dot" style="background:var(--sage)"></span><span data-k="card_fav"></span></div>
+        <div class="chips" data-list="card_fav_items" data-cls="chip fav"></div>
+        <div class="cc-section-label"><span class="dot" style="background:var(--clay)"></span><span data-k="card_avoid"></span></div>
+        <div class="chips" data-list="card_avoid_items" data-cls="chip avoid"></div>
+      </div>
+      <div class="float-tag float-rule">
+        <span class="ft-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><div class="ft-t" data-k="float_rule"></div><div class="ft-s" data-k="float_rule_s"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <span class="trust-label" data-k="trust_label"></span>
+      <div class="trust-items" id="trust-items"></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section class="block pos" id="approach">
+  <div class="wrap pos-grid">
+    <div>
+      <span class="eyebrow reveal" data-k="pos_eyebrow"></span>
+      <p class="pos-quote reveal d1" style="margin-top:18px;" data-k="pos_quote"></p>
+    </div>
+    <div class="pos-claims">
+      <div class="claim yes reveal d1"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="c1_h"></h4><p data-k="c1_p"></p></div></div>
+      <div class="claim yes reveal d2"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="c2_h"></h4><p data-k="c2_p"></p></div></div>
+      <div class="claim no reveal d3"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><h4 data-k="c3_h"></h4><p data-k="c3_p"></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="how_eyebrow"></span>
+      <h2 data-k="how_h2"></h2>
+      <p data-k="how_p"></p>
+    </div>
+    <div class="flow">
+      <div class="flow-step reveal d1"><div class="flow-num"><span>01</span><svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="flow-actor" data-k="f1_a"></div><h3 data-k="f1_h"></h3><p data-k="f1_p"></p></div>
+      <div class="flow-step reveal d2"><div class="flow-num"><span>02</span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="flow-actor" data-k="f2_a"></div><h3 data-k="f2_h"></h3><p data-k="f2_p"></p></div>
+      <div class="flow-step reveal d3"><div class="flow-num"><span>03</span><svg viewBox="0 0 24 24" fill="none"><path d="M11 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M20.4 4.6a1.8 1.8 0 0 0-2.6 0L9 13.4 8 17l3.6-1L20.4 7.2a1.8 1.8 0 0 0 0-2.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="flow-actor" data-k="f3_a"></div><h3 data-k="f3_h"></h3><p data-k="f3_p"></p><span class="flow-gate"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span data-k="f3_gate"></span></span></div>
+      <div class="flow-step reveal d4"><div class="flow-num"><span>04</span><svg viewBox="0 0 24 24" fill="none"><path d="M3 9h18M3 9l1.5-4.5A1.5 1.5 0 0 1 5.9 3.5h12.2a1.5 1.5 0 0 1 1.4 1L21 9M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="flow-actor" data-k="f4_a"></div><h3 data-k="f4_h"></h3><p data-k="f4_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES -->
+<section class="block profile" id="countries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="ct_eyebrow"></span>
+      <h2 data-k="ct_h2"></h2>
+      <p data-k="ct_p"></p>
+    </div>
+    <div class="country-cards" id="country-cards"></div>
+    <div class="scope-note reveal">
+      <span class="sn-label" data-k="ct_note_label"></span>
+      <span class="sn-body" data-k="ct_note"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="block" id="engine">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="en_eyebrow"></span>
+      <h2 data-k="en_h2"></h2>
+      <p data-k="en_p"></p>
+    </div>
+    <div class="engine-grid">
+      <div class="layer layer-rules reveal d1">
+        <span class="layer-tag" data-k="l1_tag"></span>
+        <h3 data-k="l1_h"></h3>
+        <p data-k="l1_p"></p>
+        <div class="rule-snippet"><span class="c"># engine.js · ONCO.calc()</span><br/><span class="k">energy</span> = peso × <span class="s">25 | 27 | 30</span> kcal/kg<br/><span class="k">protein</span> = peso × <span class="s">1,2</span> → <span class="s">1,5</span> g/kg <span class="c">// pérdida &gt;5 %</span><br/><span class="k">if</span> renal: protein = <span class="s">1,0</span> g/kg <span class="c">// prevalece el más conservador</span><br/><span class="k">fluids</span> = <span class="s">30</span> mL/kg (+<span class="s">400</span> mL GI)</div>
+      </div>
+      <div class="layer layer-llm reveal d2">
+        <span class="layer-tag" data-k="l2_tag"></span>
+        <h3 data-k="l2_h"></h3>
+        <p data-k="l2_p"></p>
+        <ul class="llm-list" data-list="l2_items" data-li="1"></ul>
+      </div>
+    </div>
+    <div class="trace reveal">
+      <div class="trace-flow">
+        <span class="trace-node" data-k="tr_1"></span><span class="trace-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="trace-node hl" data-k="tr_2"></span><span class="trace-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="trace-node" data-k="tr_3"></span><span class="trace-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="trace-node" data-k="tr_4"></span>
+      </div>
+      <div class="trace-cap" data-k="tr_cap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUTS -->
+<section class="block outputs" id="outputs">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" style="justify-content:center;" data-k="out_eyebrow"></span>
+      <h2 data-k="out_h2"></h2>
+      <p data-k="out_p"></p>
+    </div>
+    <div class="out-grid">
+      <div class="reveal d1">
+        <div class="out-panel"><div class="out-window">
+          <div class="out-bar"><span class="ob-title"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2M8 3v3h8V3M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-k="o1_title"></span></span><span class="ob-pdf">PDF</span></div>
+          <div class="out-body">
+            <div class="macro-row">
+              <div class="macro"><div class="m-n">92 g</div><div class="m-l" data-k="card_protein"></div></div>
+              <div class="macro"><div class="m-n">1650</div><div class="m-l">kcal</div></div>
+              <div class="macro"><div class="m-n"><span class="js-num" data-n="1.85" data-d="1"></span> L</div><div class="m-l" data-k="card_fluids"></div></div>
+            </div>
+            <div class="dl-row">
+              <div class="dl-col fav"><h5 data-k="o1_fav"></h5><ul data-list="o1_fav_items"></ul></div>
+              <div class="dl-col avoid"><h5 data-k="o1_avoid"></h5><ul data-list="o1_avoid_items"></ul></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="out-caption"><h3 data-k="o1_h"></h3><p data-k="o1_p"></p></div>
+      </div>
+      <div class="reveal d2">
+        <div class="out-panel"><div class="out-window">
+          <div class="out-bar"><span class="ob-title"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h10M7 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-k="o2_title"></span></span><span class="ob-pdf" data-k="o2_tag"></span></div>
+          <div class="out-body" id="sample-meals"></div>
+        </div></div>
+        <div class="out-caption"><h3 data-k="o2_h"></h3><p data-k="o2_p"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="block profile" id="safety">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="sf_eyebrow"></span>
+      <h2 data-k="sf_h2"></h2>
+      <p data-k="sf_p"></p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-list">
+        <div class="srow reveal d1"><span class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="s1_h"></h4><p data-k="s1_p"></p></div></div>
+        <div class="srow reveal d2"><span class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="s2_h"></h4><p data-k="s2_p"></p></div></div>
+        <div class="srow reveal d3"><span class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10ZM9 12h6M12 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="s3_h"></h4><p data-k="s3_p"></p></div></div>
+        <div class="srow reveal d4"><span class="si"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 16.5h5M10 19.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h4 data-k="s4_h"></h4><p data-k="s4_p"></p></div></div>
+      </div>
+      <aside class="safety-aside reveal d2">
+        <div class="disclaimer-card">
+          <div class="dc-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 data-k="dc_h"></h3>
+          <p data-k="dc_p"></p>
+          <div class="dc-rule" data-k="dc_rule"></div>
+        </div>
+        <div class="refs">
+          <h5 data-k="refs_h"></h5>
+          <ol id="refs-list"></ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block cta" id="cta">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center;" data-k="cta_eyebrow"></span>
+    <h2 class="reveal d1" data-k="cta_h2"></h2>
+    <p class="reveal d2" data-k="cta_p"></p>
+    <div class="hero-cta reveal d3">
+      <a href="tool.html" class="btn btn-primary js-tool"><span data-k="cta_btn"></span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#countries" class="btn btn-ghost" data-k="hero_cta2"></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21c4.5-3 7-6.5 7-10.5C19 6.4 16.6 4 13.8 4 12.9 4 12 4.4 12 4.4S11.1 4 10.2 4C7.4 4 5 6.4 5 10.5 5 14.5 7.5 18 12 21Z" fill="#fff"/><path d="M12 21V8" stroke="#0e5945" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <span>Onco<b>Nourish</b></span><span class="latam-pill">LATAM</span>
+        </a>
+        <p data-k="ft_p"></p>
+        <div class="cobrand">
+          <span class="cobrand-label"><span data-k="ft_product"></span> <a href="https://onealphamed.ai" target="_blank" rel="noopener">OneAlphaMed AI</a></span>
+          <a href="https://onealphamed.ai" target="_blank" rel="noopener" aria-label="OneAlphaMed AI"><img class="cobrand-logo" src="../assets/onealphamed-logo-inverted.png" alt="OneAlphaMed" /></a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><h5 data-k="ft_c1"></h5><a href="#approach" data-k="nav_approach"></a><a href="#how" data-k="nav_how"></a><a href="#outputs" data-k="ft_outputs"></a></div>
+        <div class="foot-col"><h5 data-k="ft_c2"></h5><a href="#countries" data-k="nav_countries"></a><a href="#engine" data-k="nav_engine"></a><a href="#safety" data-k="nav_safety"></a></div>
+        <div class="foot-col"><h5 data-k="ft_c3"></h5><a href="tool.html" class="js-tool" data-k="nav_cta"></a><a href="#safety" data-k="ft_disclaimer"></a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono" data-k="ft_bottom"></span>
+      <span class="mono">ESPEN · ASCO · BRASPEN · FELANPE</span>
+    </div>
+  </div>
+</footer>
+
+<script src="tool/i18n.js?v=1"></script>
+<script src="tool/countries.js?v=1"></script>
+<script src="tool/data.js?v=1"></script>
+<script src="landing.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* ===== OncoNourish LATAM — landing page i18n + country cards ===== */
+(function () {
+  const ONCO = window.ONCO;
+  const D = {
+    nav_approach: ["Enfoque", "Abordagem"], nav_how: ["Cómo funciona", "Como funciona"], nav_countries: ["Países", "Países"],
+    nav_engine: ["Motor", "Motor"], nav_safety: ["Cumplimiento", "Conformidade"], nav_cta: ["Abrir la herramienta", "Abrir a ferramenta"],
+    hero_eyebrow: ["Prescrito por el clínico · Cuidado de soporte · LATAM", "Prescrito pelo clínico · Cuidado de suporte · LATAM"],
+    hero_h1: ["Nutrición que ayuda a los pacientes a <em>tolerar el tratamiento</em>.", "Nutrição que ajuda os pacientes a <em>tolerar o tratamento</em>."],
+    hero_lede: ["OncoNourish convierte el perfil clínico de un paciente oncológico en una tabla nutricional y menús diarios con comida mexicana, andina, brasileña y del Cono Sur — con reglas clínicas auditables, revisados y aprobados por su equipo de salud.", "O OncoNourish transforma o perfil clínico de um paciente oncológico em uma tabela nutricional e cardápios diários com comida brasileira, mexicana, andina e do Cone Sul — com regras clínicas auditáveis, revisados e aprovados pela equipe de saúde."],
+    hero_cta: ["Probar la demo en vivo", "Experimentar a demo"], hero_cta2: ["Ver los 5 países", "Ver os 5 países"],
+    hero_disclaimer: ["Solo cuidado de soporte — no reemplaza el consejo médico. Sin afirmaciones de tratar, curar o detener el cáncer.", "Apenas cuidado de suporte — não substitui o aconselhamento médico. Sem alegações de tratar, curar ou interromper o câncer."],
+    float_why: ["Cada regla muestra el «por qué»", "Cada regra mostra o «porquê»"], float_rule: ["Aprobado por el clínico", "Aprovado pelo clínico"], float_rule_s: ["antes de llegar al paciente", "antes de chegar ao paciente"],
+    card_sub: ["Colorrectal · Estadio III · Capecitabina", "Colorretal · Estágio III · Capecitabina"], card_approved: ["Aprobado", "Aprovado"],
+    card_protein: ["Proteína", "Proteína"], card_energy: ["Energía", "Energia"], card_fluids: ["Líquidos", "Líquidos"],
+    card_fav: ["Alimentos a preferir", "Alimentos a preferir"], card_avoid: ["Alimentos a limitar", "Alimentos a limitar"],
+    card_fav_items: [["Frijoles y lentejas", "Huevo", "Yogur deslactosado", "Quinua", "Caldo de pollo"], ["Feijão e lentilha", "Ovo", "Iogurte sem lactose", "Quinoa", "Canja"]],
+    card_avoid_items: [["Comida callejera", "Quesos sin pasteurizar", "Toronja"], ["Comida de rua", "Queijos não pasteurizados", "Toranja"]],
+    trust_label: ["Basado en guías reconocidas", "Baseado em diretrizes reconhecidas"],
+    trust_items: [["ESPEN oncología", "ASCO caquexia", "BRASPEN 2019", "FELANPE · Cartagena", "Guías alimentarias nacionales"], ["ESPEN oncologia", "ASCO caquexia", "BRASPEN 2019", "FELANPE · Cartagena", "Guias alimentares nacionais"]],
+    pos_eyebrow: ["El posicionamiento", "O posicionamento"],
+    pos_quote: ["OncoNourish ayuda a que los pacientes estén <span class=\"hl\">nutridos y con fuerza suficiente</span> para completar su tratamiento — no trata, no cura ni detiene la enfermedad.", "O OncoNourish ajuda os pacientes a ficarem <span class=\"hl\">nutridos e fortes o suficiente</span> para completar o tratamento — não trata, não cura nem interrompe a doença."],
+    c1_h: ["Qué hace", "O que faz"], c1_p: ["Mantiene el estado nutricional, maneja efectos secundarios con la dieta y apoya metas de proteína y energía durante la terapia.", "Mantém o estado nutricional, maneja efeitos colaterais com a dieta e apoia metas de proteína e energia durante a terapia."],
+    c2_h: ["Quién decide", "Quem decide"], c2_p: ["El oncólogo/a o nutricionista revisa y aprueba cada plan. El paciente recibe una tabla de solo lectura avalada por su equipo.", "O oncologista ou nutricionista revisa e aprova cada plano. O paciente recebe uma tabela somente leitura validada pela equipe."],
+    c3_h: ["Lo que nunca afirmará", "O que nunca afirmará"], c3_p: ["Ninguna afirmación de que un alimento trate, cure, reduzca o detenga el cáncer — en línea con las normas de publicidad sanitaria de cada país.", "Nenhuma alegação de que um alimento trate, cure, reduza ou interrompa o câncer — em linha com as normas de publicidade em saúde de cada país."],
+    how_eyebrow: ["El flujo", "O fluxo"], how_h2: ["Del perfil clínico a <em>un plan aprobado</em> que el paciente puede seguir.", "Do perfil clínico a <em>um plano aprovado</em> que o paciente pode seguir."],
+    how_p: ["El clínico controla todo el flujo. Ninguna decisión médica se toma sin el equipo de salud.", "O clínico controla todo o fluxo. Nenhuma decisão médica é tomada sem a equipe de saúde."],
+    f1_a: ["Paciente / clínico", "Paciente / clínico"], f1_h: ["País e ingreso", "País e cadastro"], f1_p: ["Elige el país (aviso de privacidad aplicable) y completa un formulario de 9 pasos: medidas, cáncer y tratamiento, comorbilidades, dieta, intolerancias y síntomas.", "Escolhe o país (aviso de privacidade aplicável) e preenche um formulário de 9 etapas: medidas, câncer e tratamento, comorbidades, dieta, intolerâncias e sintomas."],
+    f2_a: ["Motor", "Motor"], f2_h: ["Calcular", "Calcular"], f2_p: ["Reglas deterministas fijan energía, proteína y líquidos, alertas clínicas y — en cáncer gástrico — NRS-2002 y la vía de nutrición.", "Regras determinísticas definem energia, proteína e líquidos, alertas clínicos e — no câncer gástrico — NRS-2002 e a via de nutrição."],
+    f3_a: ["Clínico", "Clínico"], f3_h: ["Revisar y aprobar", "Revisar e aprovar"], f3_p: ["Revisa metas y alertas con su justificación, ajusta si hace falta y aprueba. Nada llega al paciente sin aprobación.", "Revisa metas e alertas com sua justificativa, ajusta se necessário e aprova. Nada chega ao paciente sem aprovação."], f3_gate: ["Puerta de aprobación", "Etapa de aprovação"],
+    f4_a: ["Paciente", "Paciente"], f4_h: ["Seguir e imprimir", "Seguir e imprimir"], f4_p: ["El paciente ve su tabla y comidas diarias en su idioma, o se lleva un PDF imprimible.", "O paciente vê sua tabela e refeições diárias no seu idioma, ou leva um PDF para imprimir."],
+    ct_eyebrow: ["Localización por país", "Localização por país"], ct_h2: ["Cinco países, <em>dos idiomas</em>, un mismo estándar clínico.", "Cinco países, <em>dois idiomas</em>, um mesmo padrão clínico."],
+    ct_p: ["Cada país define el idioma por defecto, el formato numérico, la cocina sugerida y el aviso de privacidad. La lógica clínica es la misma en todos.", "Cada país define o idioma padrão, o formato numérico, a culinária sugerida e o aviso de privacidade. A lógica clínica é a mesma em todos."],
+    ct_note_label: ["Estado regulatorio", "Status regulatório"],
+    ct_note: ["Demostración comercial. Las referencias normativas se verificaron en fuentes oficiales o secundarias concordantes (nov. 2026) y <strong>están pendientes de revisión legal local</strong> antes de cualquier uso con pacientes reales.", "Demonstração comercial. As referências normativas foram verificadas em fontes oficiais ou secundárias concordantes (nov. 2026) e <strong>estão pendentes de revisão jurídica local</strong> antes de qualquer uso com pacientes reais."],
+    k_lang: ["Idioma", "Idioma"], k_cuisine: ["Cocina", "Culinária"], k_privacy: ["Privacidad", "Privacidade"], k_authority: ["Autoridad", "Autoridade"],
+    k_health: ["Regulador sanitario", "Regulador sanitário"], k_ads: ["Publicidad en salud", "Publicidade em saúde"], k_guide: ["Guía alimentaria", "Guia alimentar"], k_open: ["Abrir demo", "Abrir demo"],
+    tier_primary: ["Texto oficial revisado", "Texto oficial revisado"], tier_snippet: ["Verificado en fuentes oficiales/secundarias", "Verificado em fontes oficiais/secundárias"], tier_unverified: ["Por verificar", "A verificar"],
+    en_eyebrow: ["Arquitectura del motor", "Arquitetura do motor"], en_h2: ["Primero, reglas auditables. <em>Sin IA en la capa clínica.</em>", "Primeiro, regras auditáveis. <em>Sem IA na camada clínica.</em>"],
+    en_p: ["Las decisiones clínicas viven en reglas editables y basadas en evidencia. La biblioteca de comidas las traduce a platos locales — nunca inventa afirmaciones clínicas.", "As decisões clínicas ficam em regras editáveis e baseadas em evidências. A biblioteca de refeições as traduz em pratos locais — nunca inventa alegações clínicas."],
+    l1_tag: ["Capa 1 · Motor de reglas", "Camada 1 · Motor de regras"], l1_h: ["Evidencia, codificada", "Evidência, codificada"],
+    l1_p: ["Guía ESPEN / ASCO como configuración explícita y auditable: metas de energía, proteína y líquidos, alertas para el clínico, tope renal y ruta gástrica NRS-2002. Editable por un asesor clínico.", "Diretrizes ESPEN / ASCO como configuração explícita e auditável: metas de energia, proteína e líquidos, alertas para o clínico, limite renal e via gástrica NRS-2002. Editável por um assessor clínico."],
+    l2_tag: ["Capa 2 · Biblioteca LATAM", "Camada 2 · Biblioteca LATAM"], l2_h: ["Local, accesible, bilingüe", "Local, acessível, bilíngue"],
+    l2_p: ["Más de 60 platos caseros en 4 cocinas regionales, en español y portugués, cada uno con etiquetas de textura, fibra, IG y alérgenos.", "Mais de 60 pratos caseiros em 4 culinárias regionais, em espanhol e português, cada um com etiquetas de textura, fibra, IG e alérgenos."],
+    l2_items: [["Sustitutos sin lactosa (deslactosados) y sin gluten (maíz, arroz, quinua, tapioca)", "Respeta cada intolerancia, alergia y síntoma", "Valores por plato marcados como estimaciones pendientes de nutricionista"], ["Substitutos sem lactose e sem glúten (milho, arroz, quinoa, tapioca)", "Respeita cada intolerância, alergia e sintoma", "Valores por prato marcados como estimativas pendentes de nutricionista"]],
+    tr_1: ["Perfil", "Perfil"], tr_2: ["Regla", "Regra"], tr_3: ["Recomendación", "Recomendação"], tr_4: ["Menú", "Cardápio"],
+    tr_cap: ["<strong>Trazabilidad completa.</strong> Cada recomendación enlaza con la regla que la produjo, para que el clínico vea siempre el <em>por qué</em>.", "<strong>Rastreabilidade completa.</strong> Cada recomendação está ligada à regra que a gerou, para que o clínico sempre veja o <em>porquê</em>."],
+    out_eyebrow: ["Dos resultados, una entrega", "Dois resultados, uma entrega"], out_h2: ["Una tabla nutricional <em>y</em> menús diarios.", "Uma tabela nutricional <em>e</em> cardápios diários."],
+    out_p: ["Generados juntos, revisados juntos e imprimibles en un PDF que el clínico entrega al paciente.", "Gerados juntos, revisados juntos e impressos em um PDF que o clínico entrega ao paciente."],
+    o1_title: ["Tabla nutricional", "Tabela nutricional"], o1_fav: ["Preferir", "Preferir"], o1_avoid: ["Limitar", "Limitar"],
+    o1_fav_items: [["Legumbres bien cocidas", "Huevo y pollo", "Lácteos deslactosados", "Comidas pequeñas y frecuentes"], ["Leguminosas bem cozidas", "Ovo e frango", "Laticínios sem lactose", "Refeições pequenas e frequentes"]],
+    o1_avoid_items: [["Comida cruda o callejera", "Toronja (interacción)", "Muy picante o ácido", "Lácteos sin pasteurizar"], ["Comida crua ou de rua", "Toranja (interação)", "Muito picante ou ácido", "Laticínios não pasteurizados"]],
+    o1_h: ["Tabla nutricional", "Tabela nutricional"], o1_p: ["El marco: preferir / limitar, metas de proteína y energía, hidratación, suplementos y recomendaciones — según tratamiento y comorbilidades.", "A estrutura: preferir / limitar, metas de proteína e energia, hidratação, suplementos e recomendações — conforme tratamento e comorbidades."],
+    o2_title: ["Menú diario · Día 1", "Cardápio diário · Dia 1"], o2_tag: ["Omnívoro · Mexicana", "Onívoro · Mexicana"],
+    o2_h: ["Menús diarios", "Cardápios diários"], o2_p: ["Comidas concretas día por día, con comida local y adaptadas a las intolerancias exactas del paciente.", "Refeições concretas dia a dia, com comida local e adaptadas às intolerâncias exatas do paciente."],
+    sf_eyebrow: ["Seguridad y cumplimiento", "Segurança e conformidade"], sf_h2: ["Diseñado como <em>cuidado de soporte</em>, con salvaguardas firmes.", "Projetado como <em>cuidado de suporte</em>, com salvaguardas firmes."],
+    sf_p: ["Los datos de salud son datos sensibles en los cinco países. Estas son exigencias del producto, no opciones.", "Dados de saúde são dados sensíveis nos cinco países. Estas são exigências do produto, não opções."],
+    s1_h: ["Puerta de aprobación clínica", "Etapa de aprovação clínica"], s1_p: ["Ningún plan llega al paciente sin la revisión y aprobación del oncólogo/a o nutricionista.", "Nenhum plano chega ao paciente sem revisão e aprovação do oncologista ou nutricionista."],
+    s2_h: ["Sin afirmaciones terapéuticas", "Sem alegações terapêuticas"], s2_p: ["Aviso visible en cada pantalla e impresión. Alineado con la prohibición de atribuir propiedades terapéuticas no autorizadas (p. ej. Disp. ANMAT 4059/2025, Reglamento de Publicidad de la LGS en México, Res. CFM 2.336/2023).", "Aviso visível em cada tela e impressão. Alinhado à proibição de atribuir propriedades terapêuticas não autorizadas (ex.: Disp. ANMAT 4059/2025, Regulamento de Publicidade da LGS no México, Res. CFM 2.336/2023)."],
+    s3_h: ["Consentimiento según cada ley", "Consentimento conforme cada lei"], s3_p: ["Aviso de privacidad por país (LGPD, LFPDPPP 2025, Ley 25.326, Ley 1581, Ley 29733). La demo no guarda ni envía datos; producción definirá el mecanismo de consentimiento con asesoría local.", "Aviso de privacidade por país (LGPD, LFPDPPP 2025, Lei 25.326, Lei 1581, Lei 29733). A demo não salva nem envia dados; a produção definirá o mecanismo de consentimento com assessoria local."],
+    s4_h: ["Uso previsto acotado", "Uso pretendido delimitado"], s4_p: ["Orientación nutricional de soporte revisada por un clínico: no diagnostica ni trata. Su clasificación como software dispositivo médico (ANVISA, COFEPRIS, INVIMA, ANMAT, DIGEMID) depende de esta redacción y debe confirmarse localmente.", "Orientação nutricional de suporte revisada por um clínico: não diagnostica nem trata. Sua classificação como software dispositivo médico (ANVISA, COFEPRIS, INVIMA, ANMAT, DIGEMID) depende desta redação e deve ser confirmada localmente."],
+    dc_h: ["El aviso permanente", "O aviso permanente"], dc_p: ["OncoNourish ofrece únicamente orientación nutricional de soporte. No sustituye el consejo, diagnóstico ni tratamiento médico profesional. No trata, no cura ni detiene el cáncer. Siga siempre las indicaciones de su equipo de salud.", "O OncoNourish oferece apenas orientação nutricional de suporte. Não substitui aconselhamento, diagnóstico ou tratamento médico profissional. Não trata, não cura nem interrompe o câncer. Siga sempre as orientações da sua equipe de saúde."],
+    dc_rule: ["// visible en cada pantalla e impresión", "// visível em cada tela e impressão"],
+    refs_h: ["Referencias clínicas", "Referências clínicas"],
+    cta_eyebrow: ["Listo para probar", "Pronto para testar"], cta_h2: ["Pacientes bien nutridos<br/>en cada ciclo.", "Pacientes bem nutridos<br/>a cada ciclo."],
+    cta_p: ["Vea OncoNourish de principio a fin con casos ficticios de México, Colombia, Argentina y Brasil: ingreso, cálculo, revisión, aprobación y PDF.", "Veja o OncoNourish do início ao fim com casos fictícios do México, Colômbia, Argentina e Brasil: cadastro, cálculo, revisão, aprovação e PDF."],
+    cta_btn: ["Abrir la herramienta", "Abrir a ferramenta"],
+    ft_p: ["Compañero de nutrición prescrito por el clínico para pacientes oncológicos en Latinoamérica. Cuidado de soporte.", "Companheiro de nutrição prescrito pelo clínico para pacientes oncológicos na América Latina. Cuidado de suporte."],
+    ft_product: ["Un producto de", "Um produto da"], ft_c1: ["Producto", "Produto"], ft_c2: ["Base regulatoria", "Base regulatória"], ft_c3: ["Para equipos", "Para equipes"],
+    ft_outputs: ["Resultados", "Resultados"], ft_disclaimer: ["Aviso", "Aviso"],
+    ft_bottom: ["© 2026 OncoNourish LATAM · Demo · Solo cuidado de soporte · No reemplaza el consejo médico", "© 2026 OncoNourish LATAM · Demo · Apenas cuidado de suporte · Não substitui o aconselhamento médico"]
+  };
+  const MEALS = [
+    ["07:30", ["Huevo revuelto suave con puré de papa", "Ovo mexido macio com purê de batata"], ["Poco volumen, rico en proteína", "Pouco volume, rico em proteína"], 410],
+    ["10:30", ["Crema suave de lentejas", "Creme suave de lentilha"], ["Tibia, blanda y rica en proteína", "Morno, macio e rico em proteína"], 170],
+    ["13:00", ["Caldo tlalpeño suave (pollo, garbanzo)", "Caldo tlalpeño suave (frango, grão-de-bico)"], ["Reconfortante y muy proteico", "Reconfortante e muito proteico"], 420],
+    ["16:30", ["Licuado de plátano con leche deslactosada", "Vitamina de banana com leite sem lactose"], ["Fácil de sorber · sin lactosa", "Fácil de tomar · sem lactose"], 240],
+    ["20:00", ["Huevos en salsa verde suave con frijoles", "Ovos em molho verde suave com feijão"], ["Proteína de alto valor biológico", "Proteína de alto valor biológico"], 380]
+  ];
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SHIELD = '<svg viewBox="0 0 24 24" fill="none"><path d="m9 12 2 2 4-4M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  let lang = "es", country = "mx";
+  try {
+    const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (ONCO.countries[h.get("c")]) country = h.get("c");
+    lang = (h.get("l") === "pt" || h.get("l") === "es") ? h.get("l") : ONCO.countries[country].lang;
+  } catch (e) {}
+
+  function v(key) { const e = D[key]; return e ? e[lang === "pt" ? 1 : 0] : ""; }
+
+  function render() {
+    ONCO.lang = lang; ONCO.locale = lang === "pt" ? "pt-BR" : ONCO.countries[country === "br" ? "mx" : country].locale;
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+    document.title = lang === "pt" ? "OncoNourish LATAM — Nutrição prescrita pelo clínico para pacientes oncológicos" : "OncoNourish LATAM — Nutrición prescrita por el clínico para pacientes oncológicos";
+    document.querySelectorAll("[data-k]").forEach(el => { el.innerHTML = v(el.dataset.k); });
+    document.querySelectorAll("[data-list]").forEach(el => {
+      const items = v(el.dataset.list) || [];
+      if (el.tagName === "UL" && el.dataset.li) el.innerHTML = items.map(i => `<li>${CHECK}${esc(i)}</li>`).join("");
+      else if (el.tagName === "UL") el.innerHTML = items.map(i => `<li>${esc(i)}</li>`).join("");
+      else el.innerHTML = items.map(i => `<span class="${el.dataset.cls}">${esc(i)}</span>`).join("");
+    });
+    document.querySelectorAll(".js-num").forEach(el => { el.textContent = ONCO.fmt(+el.dataset.n, +el.dataset.d); });
+    document.getElementById("trust-items").innerHTML = v("trust_items").map(i => `<span class="trust-item">${SHIELD}${esc(i)}</span>`).join("");
+    document.getElementById("sample-meals").innerHTML = MEALS.map(m => `<div class="meal"><div class="meal-time">${m[0]}</div><div class="meal-main"><h6>${esc(m[1][lang === "pt" ? 1 : 0])}</h6><p>${esc(m[2][lang === "pt" ? 1 : 0])}</p></div><div class="meal-kcal">${m[3]} kcal</div></div>`).join("");
+    document.getElementById("refs-list").innerHTML = ONCO.references.map(r => `<li>${esc(r.full)}</li>`).join("");
+    document.getElementById("country-cards").innerHTML = ONCO.countryOrder.map(id => {
+      const k = ONCO.countries[id];
+      const cuisine = ONCO.L((ONCO.options && ONCO.options.cuisines.find(c => c.id === k.cuisine) || {}).label) || k.cuisine;
+      const tier = (t) => `<span class="tier tier-${t}" title="${esc(v("tier_" + t))}">${t === "primary" ? "●" : t === "snippet" ? "◐" : "○"}</span>`;
+      return `<article class="ccard${id === country ? " sel" : ""}">
+        <header><span class="cflag">${k.flag}</span><h4>${esc(ONCO.L(k.name))}</h4><span class="clang">${k.lang === "pt" ? "PT-BR" : "ES"}</span></header>
+        <dl>
+          <dt>${v("k_cuisine")}</dt><dd>${esc(cuisine)}</dd>
+          <dt>${v("k_privacy")} ${tier(k.privacy.tier)}</dt><dd>${esc(ONCO.L(k.privacy.law))}</dd>
+          <dt>${v("k_authority")}</dt><dd>${esc(ONCO.L(k.privacy.authority))}</dd>
+          <dt>${v("k_health")} ${tier(k.health.tier)}</dt><dd><b>${k.health.regulator}</b> — ${esc(ONCO.L(k.health.note))}</dd>
+          <dt>${v("k_ads")} ${tier(k.ads.tier)}</dt><dd>${esc(ONCO.L(k.ads))}</dd>
+          <dt>${v("k_guide")}</dt><dd>${esc(k.dietGuide.title)}</dd>
+        </dl>
+        <a class="btn btn-ghost csm" href="tool.html#c=${id}&l=${k.lang}">${v("k_open")} ${k.flag} →</a>
+      </article>`;
+    }).join("") + `<div class="tier-legend"><span>${tierLegend()}</span></div>`;
+    document.querySelectorAll(".js-tool").forEach(a => { a.href = `tool.html#c=${country}&l=${lang}`; });
+    document.querySelectorAll(".lang-toggle button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    try { history.replaceState(null, "", `#c=${country}&l=${lang}`); } catch (e) {}
+  }
+  function tierLegend() {
+    return `<span class="tier tier-primary">●</span> ${v("tier_primary")} &nbsp; <span class="tier tier-snippet">◐</span> ${v("tier_snippet")} &nbsp; <span class="tier tier-unverified">○</span> ${v("tier_unverified")}`;
+  }
+
+  document.querySelectorAll(".lang-toggle button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+  render();
+
+  // nav shadow + reveal (same behaviour as the India landing)
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  document.documentElement.classList.add("anim");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  const revealInView = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add("in"); });
+  window.addEventListener("load", revealInView); revealInView();
+})();
