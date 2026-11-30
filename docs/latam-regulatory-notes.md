@@ -50,6 +50,7 @@ How the demo applies this: no treat, cure or arrest claim anywhere; a supportive
 
 ## Imagery
 - Landing cover photo: Magnific free-licence stock ("Senior woman eating front view", real photo, not AI-generated), shown with a "Foto ilustrativa con modelos / com modelos" caption and credited in the footer. Provenance: `latam/images/cover-patient-meal.webp.json`. The model is not a patient; confirm the free licence terms (attribution, no implied endorsement) are acceptable for a pharma-sponsored pitch, or license a premium/editorial image before production.
+- Sponsor branding: the Hetero logo appears on the landing page and on every tool screen, labelled "Iniciativa educativa de Hetero / Iniciativa educacional da Hetero", next to OneAlphaMed as the technology provider. The logo file is the red Hetero corporate mark from OneAlphaMed's partner assets. Before production: confirm the logo version and the sponsor wording with Hetero brand and compliance, and confirm with each country's counsel whether a pharma logo on patient-facing screens is allowed (most codes require sponsor disclosure but forbid product promotion).
 
 ## Still needed before production
 1. Local legal sign-off per country: consent mechanism, privacy notice text, hosting and cross-border transfer, and data retention.
