@@ -95,7 +95,7 @@ window.ONCO = window.ONCO || {};
   ONCO.excludedSet = excludedSet;
 
   // adapt a dish to constraints; returns null if it must be excluded
-  function adaptDish(d, ex, symptoms, diabetes) {
+  function adaptDish(d, ex, symptoms, diabetes, renal) {
     const contains = d.contains || [];
     const needGF = ex.has("gluten") && contains.includes("gluten");
     const needLF = ex.has("lactose") && contains.includes("lactose");
@@ -119,6 +119,8 @@ window.ONCO = window.ONCO || {};
     if ((symptoms.has("mucositis") || symptoms.has("dysphagia")) && !d.soft) return null;
     if (symptoms.has("diarrhoea") && d.fibre && !d.lowFibre) return null;
     if (symptoms.has("dumping") && d.sweet) return null;
+    if (diabetes && d.sweet) return null;                       // glycaemic control: no sweet dishes
+    if (renal && d.potassium) return null;                      // renal: limit potassium-rich items
     if (symptoms.has("dumping") && d.fibre && !d.lowFibre) return null;
     const subLabel = sub.length ? sub.map(s => s === "gf" ? T("sin gluten", "sem glúten") : T("sin lactosa", "sem lactose")).join(" · ") : null;
     return { id: d.id, name: L(nameObj), sub: subLabel, kcal: d.kcal, protein: d.protein, desc: L(d.desc), tags: dishTags(d, diabetes), contains: remaining };
@@ -151,14 +153,15 @@ window.ONCO = window.ONCO || {};
 
   function pickFor(slot, p, calc, ex, symptoms, dayIndex, used) {
     const diabetes = has(p.comorbidities, "diabetes");
+    const renal = has(p.comorbidities, "renal");
     const dietMax = ONCO.dietRank[p.dietType] ?? 3;
     let pool = ONCO.dishes.filter(d => d.slot === slot && d.diet <= dietMax);
     const regional = pool.filter(d => (d.region || []).includes(p.cuisine));
     if (regional.length >= 2) pool = regional;
-    let adapted = pool.map(d => ({ d, a: adaptDish(d, ex, symptoms, diabetes) })).filter(x => x.a);
+    let adapted = pool.map(d => ({ d, a: adaptDish(d, ex, symptoms, diabetes, renal) })).filter(x => x.a);
     if (adapted.length < 2 && pool === regional) {
       const wide = ONCO.dishes.filter(d => d.slot === slot && d.diet <= dietMax);
-      adapted = wide.map(d => ({ d, a: adaptDish(d, ex, symptoms, diabetes) })).filter(x => x.a);
+      adapted = wide.map(d => ({ d, a: adaptDish(d, ex, symptoms, diabetes, renal) })).filter(x => x.a);
     }
     if (!adapted.length) return null;
     const gastric = p.cancerType === "Gastric";
@@ -197,6 +200,8 @@ window.ONCO = window.ONCO || {};
     const dietMax = ONCO.dietRank[p.dietType] ?? 3;
     const avail = ONCO.fortifiers
       .filter(f => f.diet === undefined || f.diet <= dietMax)
+      .filter(f => !(f.starch && has(p.comorbidities, "diabetes")))
+      .filter(f => !(f.renalLimit && has(p.comorbidities, "renal")))
       .map(f => {
         if (ex.has("lactose") && (f.contains || []).includes("lactose") && f.sub)
           return { ...f, name: f.sub, contains: f.contains.filter(x => x !== "lactose") };
@@ -204,14 +209,18 @@ window.ONCO = window.ONCO || {};
       })
       .filter(f => !(f.contains || []).some(x => ex.has(x)));
     let guard = 0;
+    const uses = new Map();                                   // each add-on at most twice a day (variety)
     while (meals.length && guard < 9 && (totalK < target * 0.92 || totalP < pTarget * 0.9)) {
       const needP = totalP < pTarget * 0.9;
+      const fresh = avail.filter(f => (uses.get(f) || 0) < 2);
       // protein gap → most protein-dense add-on; energy-only gap → energy add-ons (not protein supplements)
-      let pool = needP ? avail.filter(f => f.proteinRich) : avail.filter(f => !f.proteinRich);
+      let pool = needP ? fresh.filter(f => f.proteinRich) : fresh.filter(f => !f.proteinRich);
+      if (!pool.length) pool = fresh;
       if (!pool.length) pool = avail;
       if (!pool.length) break;
       const f = needP ? pool.reduce((a, b) => (b.protein > a.protein ? b : a)) : pool.reduce((a, b) => (b.kcal > a.kcal ? b : a));
       const main = meals.reduce((a, b) => ((b.fortify || []).length < (a.fortify || []).length ? b : a), meals[0]);
+      uses.set(f, (uses.get(f) || 0) + 1);
       main.fortify = main.fortify || [];
       main.fortify.push(L(f.name));
       main.fortifyContains = (main.fortifyContains || []).concat(f.contains || []);
@@ -261,9 +270,13 @@ window.ONCO = window.ONCO || {};
 
     const strategies = [...symptoms].map(id => ({
       id, label: L((ONCO.options.symptoms.find(s => s.id === id) || {}).label) || id,
-      text: L(ONCO.symptomStrategy[id])
+      text: (id === "appetite" && p.lactose)
+        ? T("Comidas con alta densidad energética, fortificadas con aceite, aguacate o lácteos deslactosados", "Refeições com alta densidade energética, fortificadas com azeite, abacate ou laticínios sem lactose")
+        : L(ONCO.symptomStrategy[id])
     })).filter(s => s.text);
-    if (p.appetite === "poor") appliedRules.push({ id: "low_appetite", note: T("Comidas pequeñas, frecuentes y densas; fortificar con aceite, leche en polvo o maní", "Refeições pequenas, frequentes e densas; fortificar com azeite, leite em pó ou amendoim") });
+    if (p.appetite === "poor") appliedRules.push({ id: "low_appetite", note: p.lactose
+      ? T("Comidas pequeñas, frecuentes y densas; fortificar con aceite, aguacate o leche deslactosada", "Refeições pequenas, frequentes e densas; fortificar com azeite, abacate ou leite sem lactose")
+      : T("Comidas pequeñas, frecuentes y densas; fortificar con aceite, leche en polvo o maní", "Refeições pequenas, frequentes e densas; fortificar com azeite, leite em pó ou amendoim") });
 
     const litres = fmt(calc.targets.fluid_ml_per_day / 1000, 1);
     const hydration = T(

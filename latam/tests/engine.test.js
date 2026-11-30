@@ -110,6 +110,39 @@ for (const cu of cuisines) for (const dt of diets) {
   }
 }
 
+/* 6c. Diabetes → no sweet dish, no starch fortifier; renal → no potassium dish, no nuts/avocado fortifier */
+ONCO.lang = "es";
+for (const cu of cuisines) for (const dt of diets) {
+  for (const cm of ["diabetes", "renal"]) {
+    const p = { ...base, cuisine: cu, dietType: dt, comorbidities: [cm], activity: "ambulatory", appetite: "reduced" };
+    const cc = ONCO.calc(p);
+    for (let d = 0; d < 3; d++) for (const m of ONCO.generateDay(p, cc, d).meals) {
+      const dish = ONCO.dishes.find(x => x.id === m.id);
+      const forts = (m.fortify || []).map(n => ONCO.fortifiers.find(f => ONCO.L(f.name) === n || (f.sub && ONCO.L(f.sub) === n)));
+      if (cm === "diabetes") { ok(!dish.sweet, "sweet dish for diabetes " + m.id); ok(!forts.some(f => f && f.starch), "starch fortifier for diabetes " + m.id); }
+      if (cm === "renal") { ok(!dish.potassium, "potassium dish for renal " + m.id); ok(!forts.some(f => f && f.renalLimit), "nuts/avocado fortifier for renal " + m.id); }
+    }
+  }
+}
+
+/* 6e. No add-on more than twice a day */
+for (const cu of cuisines) for (const cm of [[], ["diabetes"], ["renal"]]) {
+  const p = { ...base, cuisine: cu, comorbidities: cm, activity: "ambulatory", appetite: "reduced", currentWeight: 70, usualWeight: 72, height: 163 };
+  const cc = ONCO.calc(p);
+  for (let d = 0; d < 3; d++) {
+    const all = ONCO.generateDay(p, cc, d).meals.flatMap(m => m.fortify || []);
+    const counts = all.reduce((a, n) => (a[n] = (a[n] || 0) + 1, a), {});
+    ok(Object.values(counts).every(n => n <= 2), `add-on repeated >2 ${cu}/${cm} d${d}: ${JSON.stringify(counts)}`);
+  }
+}
+
+/* 6d. Lactose-intolerant appetite strategy never suggests regular milk powder */
+{
+  const p = { ...base, lactose: true, symptomList: ["appetite"] };
+  const sg = ONCO.suggest(p, ONCO.calc(p));
+  ok(!/leche en polvo/.test(JSON.stringify(sg)), "milk powder suggested to lactose-intolerant");
+}
+
 /* 7. suggest() runs and is localised */
 ONCO.lang = "pt";
 const s = ONCO.suggest({ ...base, lactose: true, comorbidities: ["diabetes", "renal", "cardiac"] }, ONCO.calc(base));

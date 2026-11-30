@@ -386,9 +386,9 @@ window.ONCO = window.ONCO || {};
   /* fortification add-ons to close energy / protein gaps */
   ONCO.fortifiers = [
     { name: B("1 cdta de aceite de oliva o canola", "1 colher (chá) de azeite ou óleo de canola"), kcal: 45, protein: 0, contains: [] },
-    { name: B("Puñado de maní o semillas", "Punhado de amendoim ou sementes"), kcal: 90, protein: 4, contains: ["nuts"] },
-    { name: B("Porción extra de arroz, papa o tortilla de maíz", "Porção extra de arroz, batata ou mandioca"), kcal: 130, protein: 3, contains: [] },
-    { name: B("Medio aguacate", "Meio abacate"), kcal: 120, protein: 1, contains: [] },
+    { name: B("Puñado de maní o semillas", "Punhado de amendoim ou sementes"), kcal: 90, protein: 4, contains: ["nuts"], renalLimit: true },
+    { name: B("Porción extra de arroz, papa o tortilla de maíz", "Porção extra de arroz, batata ou mandioca"), kcal: 130, protein: 3, contains: [], starch: true },
+    { name: B("Medio aguacate", "Meio abacate"), kcal: 120, protein: 1, contains: [], renalLimit: true },
     { name: B("Porción extra de legumbres (frijol, lentejas)", "Porção extra de leguminosas (feijão, lentilha)"), kcal: 110, protein: 9, contains: [], proteinRich: true },
     { name: B("Vaso de leche", "Copo de leite"), kcal: 120, protein: 8, contains: ["lactose"], sub: B("Vaso de leche deslactosada", "Copo de leite sem lactose"), proteinRich: true },
     { name: B("Huevo cocido", "Ovo cozido"), kcal: 75, protein: 6, contains: ["egg"], diet: 2, proteinRich: true },

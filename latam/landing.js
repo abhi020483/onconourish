@@ -15,8 +15,8 @@
     card_fav: ["Alimentos a preferir", "Alimentos a preferir"], card_avoid: ["Alimentos a limitar", "Alimentos a limitar"],
     card_fav_items: [["Frijoles y lentejas", "Huevo", "Yogur deslactosado", "Quinua", "Caldo de pollo"], ["Feijão e lentilha", "Ovo", "Iogurte sem lactose", "Quinoa", "Canja"]],
     card_avoid_items: [["Comida callejera", "Quesos sin pasteurizar", "Toronja"], ["Comida de rua", "Queijos não pasteurizados", "Toranja"]],
-    trust_label: ["Basado en guías reconocidas", "Baseado em diretrizes reconhecidas"],
-    trust_items: [["ESPEN oncología", "ASCO caquexia", "BRASPEN 2019", "FELANPE · Cartagena", "Guías alimentarias nacionales"], ["ESPEN oncologia", "ASCO caquexia", "BRASPEN 2019", "FELANPE · Cartagena", "Guias alimentares nacionais"]],
+    trust_label: ["Reglas: ESPEN y ASCO · Contexto regional", "Regras: ESPEN e ASCO · Contexto regional"],
+    trust_items: [["ESPEN oncología (reglas)", "ASCO caquexia (reglas)", "BRASPEN 2019 (contexto)", "FELANPE · Cartagena (contexto)", "Guías alimentarias nacionales (contexto)"], ["ESPEN oncologia (regras)", "ASCO caquexia (regras)", "BRASPEN 2019 (contexto)", "FELANPE · Cartagena (contexto)", "Guias alimentares nacionais (contexto)"]],
     pos_eyebrow: ["El posicionamiento", "O posicionamento"],
     pos_quote: ["OncoNourish ayuda a que los pacientes estén <span class=\"hl\">nutridos y con fuerza suficiente</span> para completar su tratamiento — no trata, no cura ni detiene la enfermedad.", "O OncoNourish ajuda os pacientes a ficarem <span class=\"hl\">nutridos e fortes o suficiente</span> para completar o tratamento — não trata, não cura nem interrompe a doença."],
     c1_h: ["Qué hace", "O que faz"], c1_p: ["Mantiene el estado nutricional, maneja efectos secundarios con la dieta y apoya metas de proteína y energía durante la terapia.", "Mantém o estado nutricional, maneja efeitos colaterais com a dieta e apoia metas de proteína e energia durante a terapia."],
@@ -26,7 +26,7 @@
     how_p: ["El clínico controla todo el flujo. Ninguna decisión médica se toma sin el equipo de salud.", "O clínico controla todo o fluxo. Nenhuma decisão médica é tomada sem a equipe de saúde."],
     f1_a: ["Paciente / clínico", "Paciente / clínico"], f1_h: ["País e ingreso", "País e cadastro"], f1_p: ["Elige el país (aviso de privacidad aplicable) y completa un formulario de 9 pasos: medidas, cáncer y tratamiento, comorbilidades, dieta, intolerancias y síntomas.", "Escolhe o país (aviso de privacidade aplicável) e preenche um formulário de 9 etapas: medidas, câncer e tratamento, comorbidades, dieta, intolerâncias e sintomas."],
     f2_a: ["Motor", "Motor"], f2_h: ["Calcular", "Calcular"], f2_p: ["Reglas deterministas fijan energía, proteína y líquidos, alertas clínicas y — en cáncer gástrico — NRS-2002 y la vía de nutrición.", "Regras determinísticas definem energia, proteína e líquidos, alertas clínicos e — no câncer gástrico — NRS-2002 e a via de nutrição."],
-    f3_a: ["Clínico", "Clínico"], f3_h: ["Revisar y aprobar", "Revisar e aprovar"], f3_p: ["Revisa metas y alertas con su justificación, ajusta si hace falta y aprueba. Nada llega al paciente sin aprobación.", "Revisa metas e alertas com sua justificativa, ajusta se necessário e aprova. Nada chega ao paciente sem aprovação."], f3_gate: ["Puerta de aprobación", "Etapa de aprovação"],
+    f3_a: ["Clínico", "Clínico"], f3_h: ["Revisar y aprobar", "Revisar e aprovar"], f3_p: ["Revisa metas y alertas con su justificación, ajusta si hace falta y aprueba. Nada llega al paciente sin aprobación.", "Revisa metas e alertas com sua justificativa, ajusta se necessário e aprova. Nada chega ao paciente sem aprovação."], f3_gate: ["Paso de aprobación", "Etapa de aprovação"],
     f4_a: ["Paciente", "Paciente"], f4_h: ["Seguir e imprimir", "Seguir e imprimir"], f4_p: ["El paciente ve su tabla y comidas diarias en su idioma, o se lleva un PDF imprimible.", "O paciente vê sua tabela e refeições diárias no seu idioma, ou leva um PDF para imprimir."],
     ct_eyebrow: ["Localización por país", "Localização por país"], ct_h2: ["Cinco países, <em>dos idiomas</em>, un mismo estándar clínico.", "Cinco países, <em>dois idiomas</em>, um mesmo padrão clínico."],
     ct_p: ["Cada país define el idioma por defecto, el formato numérico, la cocina sugerida y el aviso de privacidad. La lógica clínica es la misma en todos.", "Cada país define o idioma padrão, o formato numérico, a culinária sugerida e o aviso de privacidade. A lógica clínica é a mesma em todos."],
@@ -41,7 +41,7 @@
     l1_p: ["Guía ESPEN / ASCO como configuración explícita y auditable: metas de energía, proteína y líquidos, alertas para el clínico, tope renal y ruta gástrica NRS-2002. Editable por un asesor clínico.", "Diretrizes ESPEN / ASCO como configuração explícita e auditável: metas de energia, proteína e líquidos, alertas para o clínico, limite renal e via gástrica NRS-2002. Editável por um assessor clínico."],
     l2_tag: ["Capa 2 · Biblioteca LATAM", "Camada 2 · Biblioteca LATAM"], l2_h: ["Local, accesible, bilingüe", "Local, acessível, bilíngue"],
     l2_p: ["Más de 60 platos caseros en 4 cocinas regionales, en español y portugués, cada uno con etiquetas de textura, fibra, IG y alérgenos.", "Mais de 60 pratos caseiros em 4 culinárias regionais, em espanhol e português, cada um com etiquetas de textura, fibra, IG e alérgenos."],
-    l2_items: [["Sustitutos sin lactosa (deslactosados) y sin gluten (maíz, arroz, quinua, tapioca)", "Respeta cada intolerancia, alergia y síntoma", "Valores por plato marcados como estimaciones pendientes de nutricionista"], ["Substitutos sem lactose e sem glúten (milho, arroz, quinoa, tapioca)", "Respeita cada intolerância, alergia e sintoma", "Valores por prato marcados como estimativas pendentes de nutricionista"]],
+    l2_items: [["Sustitutos sin lactosa (deslactosados) y sin gluten (maíz, arroz, quinua, tapioca)", "Filtra intolerancias (lactosa, gluten, frutos secos, soya, huevo, pescado, mariscos) y síntomas; otras alergias las revisa el clínico", "Valores por plato marcados como estimaciones pendientes de nutricionista"], ["Substitutos sem lactose e sem glúten (milho, arroz, quinoa, tapioca)", "Filtra intolerâncias (lactose, glúten, oleaginosas, soja, ovo, peixe, frutos do mar) e sintomas; outras alergias são revisadas pelo clínico", "Valores por prato marcados como estimativas pendentes de nutricionista"]],
     tr_1: ["Perfil", "Perfil"], tr_2: ["Regla", "Regra"], tr_3: ["Recomendación", "Recomendação"], tr_4: ["Menú", "Cardápio"],
     tr_cap: ["<strong>Trazabilidad completa.</strong> Cada recomendación enlaza con la regla que la produjo, para que el clínico vea siempre el <em>por qué</em>.", "<strong>Rastreabilidade completa.</strong> Cada recomendação está ligada à regra que a gerou, para que o clínico sempre veja o <em>porquê</em>."],
     out_eyebrow: ["Dos resultados, una entrega", "Dois resultados, uma entrega"], out_h2: ["Una tabla nutricional <em>y</em> menús diarios.", "Uma tabela nutricional <em>e</em> cardápios diários."],
@@ -60,7 +60,7 @@
     s4_h: ["Uso previsto acotado", "Uso pretendido delimitado"], s4_p: ["Orientación nutricional de soporte revisada por un clínico: no diagnostica ni trata. Su clasificación como software dispositivo médico (ANVISA, COFEPRIS, INVIMA, ANMAT, DIGEMID) depende de esta redacción y debe confirmarse localmente.", "Orientação nutricional de suporte revisada por um clínico: não diagnostica nem trata. Sua classificação como software dispositivo médico (ANVISA, COFEPRIS, INVIMA, ANMAT, DIGEMID) depende desta redação e deve ser confirmada localmente."],
     dc_h: ["El aviso permanente", "O aviso permanente"], dc_p: ["OncoNourish ofrece únicamente orientación nutricional de soporte. No sustituye el consejo, diagnóstico ni tratamiento médico profesional. No trata, no cura ni detiene el cáncer. Siga siempre las indicaciones de su equipo de salud.", "O OncoNourish oferece apenas orientação nutricional de suporte. Não substitui aconselhamento, diagnóstico ou tratamento médico profissional. Não trata, não cura nem interrompe o câncer. Siga sempre as orientações da sua equipe de saúde."],
     dc_rule: ["// visible en cada pantalla e impresión", "// visível em cada tela e impressão"],
-    refs_h: ["Referencias clínicas", "Referências clínicas"],
+    refs_h: ["Referencias · reglas: ESPEN, ASCO · contexto regional: BRASPEN, FELANPE", "Referências · regras: ESPEN, ASCO · contexto regional: BRASPEN, FELANPE"],
     cta_eyebrow: ["Listo para probar", "Pronto para testar"], cta_h2: ["Pacientes bien nutridos<br/>en cada ciclo.", "Pacientes bem nutridos<br/>a cada ciclo."],
     cta_p: ["Vea OncoNourish de principio a fin con casos ficticios de México, Colombia, Argentina y Brasil: ingreso, cálculo, revisión, aprobación y PDF.", "Veja o OncoNourish do início ao fim com casos fictícios do México, Colômbia, Argentina e Brasil: cadastro, cálculo, revisão, aprovação e PDF."],
     cta_btn: ["Abrir la herramienta", "Abrir a ferramenta"],
@@ -131,6 +131,12 @@
 
   document.querySelectorAll(".lang-toggle button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
   render();
+  window.addEventListener("hashchange", () => {
+    const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (ONCO.countries[h.get("c")]) country = h.get("c");
+    if (h.get("l") === "es" || h.get("l") === "pt") lang = h.get("l");
+    render();
+  });
 
   // nav shadow + reveal (same behaviour as the India landing)
   const nav = document.getElementById("nav");

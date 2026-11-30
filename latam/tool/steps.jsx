@@ -135,7 +135,7 @@ function StepContent({ step, p, set, goTo, country, setCountry }) {
         </Field>
         {p.cancerType === "Gastric" && (
           <div className="gastric-path">
-            <div className="eyebrow-sm" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>{T("Ruta gástrica", "Via gástrica")} <span className="mono" style={{ fontSize: 10, color: "var(--green)", background: "var(--mint)", border: "1px solid var(--line)", padding: "2px 7px", borderRadius: 6 }}>ESPEN / ESMO</span></div>
+            <div className="eyebrow-sm" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>{T("Protocolo gástrico", "Protocolo gástrico")} <span className="mono" style={{ fontSize: 10, color: "var(--green)", background: "var(--mint)", border: "1px solid var(--line)", padding: "2px 7px", borderRadius: 6 }}>ESPEN / ESMO</span></div>
             <Field label={T("Fase del tratamiento", "Fase do tratamento")} help={T("Determina el tamizaje NRS-2002 y la vía de nutrición recomendada.", "Define o rastreio NRS-2002 e a via de nutrição recomendada.")}>
               <Seg options={O.gastricPhases} value={p.gastricPhase} onChange={v => set("gastricPhase", v)} sm />
             </Field>

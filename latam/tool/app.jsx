@@ -19,6 +19,8 @@ const SAMPLES = [
     data: { consent: true, name: "Carlos R.", age: 64, sex: "M", height: 170, currentWeight: 58, usualWeight: 68, usualUnknown: false, activity: "low", cancerType: "Head & neck", stage: "III", treatment: ["Radiation", "Chemotherapy"], comorbidities: [], otherConditions: "", medications: ["Cisplatino"], dietType: "Non-vegetarian", cuisine: "andean", mealsPerDay: "Small & frequent", appetite: "poor", lactose: false, gluten: false, intolerances: [], allergies: "", symptomList: ["mucositis", "dysphagia", "appetite"], severity: { mucositis: "severe", dysphagia: "moderate", appetite: "severe" } } },
   { label: "Lucía F.", country: "ar", note: { es: "Mama · diabetes · cambios en el gusto", pt: "Mama · diabetes · alteração do paladar" },
     data: { consent: true, name: "Lucía F.", age: 52, sex: "F", height: 163, currentWeight: 70, usualWeight: 72, usualUnknown: false, activity: "ambulatory", cancerType: "Breast", stage: "II", treatment: ["Chemotherapy"], comorbidities: ["diabetes"], otherConditions: "", medications: ["Metformina"], dietType: "Eggetarian", cuisine: "southcone", mealsPerDay: "4", appetite: "reduced", lactose: false, gluten: false, intolerances: [], allergies: "", symptomList: ["taste"], severity: { taste: "mild" } } },
+  { label: "Rosa Q.", country: "pe", note: { es: "Tracto digestivo superior · renal · dificultad para tragar", pt: "Trato digestivo superior · renal · dificuldade para engolir" },
+    data: { consent: true, name: "Rosa Q.", age: 67, sex: "F", height: 152, currentWeight: 50, usualWeight: 55, usualUnknown: false, activity: "low", cancerType: "Upper-GI", stage: "II", treatment: ["Chemotherapy", "Radiation"], comorbidities: ["renal"], otherConditions: "", medications: ["Carboplatino", "Paclitaxel"], dietType: "Eggetarian", cuisine: "andean", mealsPerDay: "Small & frequent", appetite: "reduced", lactose: false, gluten: false, intolerances: [], allergies: "", symptomList: ["dysphagia", "fatigue"], severity: { dysphagia: "moderate", fatigue: "mild" } } },
   { label: "João S.", country: "br", note: { es: "Gástrico · post-gastrectomía · dumping", pt: "Gástrico · pós-gastrectomia · dumping" },
     data: { consent: true, name: "João S.", age: 63, sex: "M", height: 172, currentWeight: 56, usualWeight: 66, usualUnknown: false, activity: "low", cancerType: "Gastric", stage: "III", treatment: ["Surgery", "Chemotherapy"], gastricPhase: "postop", obstruction: false, elective: true, daysPostOp: 8, gastricComplication: false, comorbidities: [], otherConditions: "", medications: ["Capecitabina"], dietType: "Non-vegetarian", cuisine: "br", mealsPerDay: "Small & frequent", appetite: "poor", lactose: false, gluten: false, intolerances: [], allergies: "", symptomList: ["early_satiety", "dumping", "appetite"], severity: { early_satiety: "moderate", dumping: "moderate", appetite: "severe" } } }
 ];
@@ -37,7 +39,7 @@ function App() {
   const [lang, setLang] = useState(init.lang);
   const [p, setP] = useState(() => {
     const s = SAMPLES.find(x => x.country === init.country) || SAMPLES[0];
-    return { ...s.data };
+    return { ...s.data, consent: false, cuisine: window.ONCO.countries[init.country].cuisine };
   });
   const [phase, setPhase] = useState("wizard");
   const [step, setStep] = useState(1);
@@ -48,6 +50,12 @@ function App() {
   window.ONCO.locale = lang === "pt" ? "pt-BR" : (country === "br" ? "es-419" : window.ONCO.countries[country].locale);
 
   useEffect(() => {
+    const onHash = () => { const h = readHash(); setCountryRaw(h.country); setLang(h.lang); };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
     document.title = lang === "pt" ? "OncoNourish LATAM — Ferramenta de nutrição" : "OncoNourish LATAM — Herramienta de nutrición";
     try { history.replaceState(null, "", "#c=" + country + "&l=" + lang); } catch (e) {}
@@ -56,7 +64,7 @@ function App() {
   const setCountry = (id) => {
     setCountryRaw(id);
     setLang(window.ONCO.countries[id].lang);
-    setP(prev => ({ ...prev, cuisine: window.ONCO.countries[id].cuisine }));
+    setP(prev => ({ ...prev, consent: false, cuisine: window.ONCO.countries[id].cuisine }));
   };
 
   const set = (k, v) => { setP(prev => ({ ...prev, [k]: v })); setError(null); };
@@ -106,7 +114,7 @@ function App() {
             </div>
             <div className="role">
               <button className={phase === "wizard" ? "on" : ""} onClick={() => setPhase("wizard")}>{T("Paciente", "Paciente")}</button>
-              <button className={phase !== "wizard" ? "on" : ""} onClick={toClinician}>{T("Clínico", "Clínico")}</button>
+              <button className={phase !== "wizard" ? "on" : ""} onClick={toClinician}>{T("Clínico", "Profissional")}</button>
             </div>
           </div>
         </div>

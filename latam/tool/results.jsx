@@ -194,7 +194,7 @@ function GastricClinicalPanel({ g }) {
   return (
     <div className="panel gastric-panel" style={{ marginBottom: 18 }}>
       <div className="panel-head">
-        <h3><Ico name="clipboard" size={18} />{T("Ruta gástrica", "Via gástrica")} · {rs.label}</h3>
+        <h3><Ico name="clipboard" size={18} />{T("Protocolo gástrico", "Protocolo gástrico")} · {rs.label}</h3>
         <span className="tagm">{rs.sources.join(" · ")}</span>
       </div>
       <div className="panel-body">
