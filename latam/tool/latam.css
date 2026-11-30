@@ -11,7 +11,7 @@
 .country-card.on{border-color:var(--green);background:var(--mint);}
 .country-card .cflag{font-size:24px;line-height:1;}
 .country-card .cname{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
-.law-note{border:1px solid var(--line);border-left:3px solid var(--green);background:var(--paper-warm,#f1f4ec);border-radius:12px;padding:14px 16px;margin:0 0 18px;font-size:13px;color:var(--ink-soft);display:grid;gap:6px;}
+.law-note{border:1px solid var(--sage-soft,#cfe0d6);background:var(--paper-warm,#f1f4ec);border-radius:12px;padding:14px 16px;margin:0 0 18px;font-size:13px;color:var(--ink-soft);display:grid;gap:6px;}
 .law-note .law-h{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:7px;}
 .law-note p{margin:0;line-height:1.5;}
 .pending-tag{justify-self:start;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);padding:2px 8px;border-radius:6px;}

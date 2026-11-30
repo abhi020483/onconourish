@@ -45,6 +45,14 @@ How the demo applies this: no treat, cure or arrest claim anywhere; a supportive
 - ASCO cachexia: Roeland 2020 (JCO 38:2438-2453), with the 2023 rapid update.
 - BRASPEN 2019 (BRASPEN J 34 Supl 1:2-32).
 - FELANPE Declaración de Cartagena 2019 (Nutr Hosp 36:974-980). FELANPE has **no oncology guideline**, so the demo does not claim one.
+- Landing "Guías latinoamericanas" section. Each item was verified against its source:
+  - **INCA Consenso Nacional de Nutrição Oncológica 2nd ed. (2015).** Quadro 7: screening. Quadro 8: energy 25–30 kcal/kg, protein 1.0–2.0 g/kg by stress. Tier A, official PDF via the Wayback Machine.
+  - **BRASPEN 2019.** Screening within 24–48 h. Energy and protein tables. Oral supplements. Immunonutrition 5–7 days before surgery. Tier A, official separata.
+  - **LASOMO, Fuchs-Tarlovsky 2022.** Nutr Cancer 74:2479-88, PMID 34930068. 59.1% malnutrition, n=1,842, 52 centres, 10 countries. Tier A, abstract. The participating countries are not listed, so the page does not name them.
+  - **FELANPE Cartagena 2019.** Right to nutritional care, including cultural acceptability. Paraphrased. Tier A citation; the wording was checked against the authors' reprint (Rev Cubana Aliment Nutr 2020).
+  - **INCan Mexico, Serna-Thomé 2018.** Rev Invest Clin 70:136-146, PMID 29943769. An expert review, not a guideline. Tier A, abstract.
+  - **Divergence shown on the page:** INCA allows 1.0–1.2 g/kg protein when treatment is uncomplicated; the tool starts at 1.2 (ESPEN).
+  - **Gap shown on the page:** no national oncology-nutrition guideline was identified for MX/CO/AR/PE. The page says "not identified", not "none exists".
 - National dietary guidelines: Brazil 2014, Mexico 2025 (2nd ed.), Colombia GABA 2015/16, Argentina GAPA 2016, Peru 2019. These are cited on the landing page only.
 - ICMR (India) has been removed from everything under `/latam/`.
 

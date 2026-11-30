@@ -19,7 +19,7 @@
     --clay-deep: #b5642f;
     --ink: #16241f;
     --ink-soft: #41544c;
-    --muted: #6c7d75;
+    --muted: #57685f;
     --paper: #f6f8f4;
     --paper-warm: #f1f4ec;
     --card: #ffffff;
@@ -197,7 +197,7 @@
   section.block { padding: 96px 0; position: relative; }
   .sec-head { max-width: 660px; margin-bottom: 52px; }
   .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-  .sec-head h2 { font-size: clamp(31px, 3.8vw, 45px); line-height: 1.07; margin-top: 16px; }
+  .sec-head h2 { font-size: clamp(31px, 3.8vw, 45px); line-height: 1.07; margin-top: 0; }
   .sec-head h2 em { font-style: italic; color: var(--green); }
   .sec-head p { color: var(--ink-soft); font-size: 18px; margin-top: 16px; }
 
@@ -272,7 +272,7 @@
   .rule-snippet { margin-top: 18px; background: #0d211b; border-radius: 13px; padding: 16px 18px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.7; color: #cfe3d8; overflow-x: auto; }
   .rule-snippet .k { color: var(--sage-soft); }
   .rule-snippet .s { color: #e7b98c; }
-  .rule-snippet .c { color: #6f8a7f; }
+  .rule-snippet .c { color: #7f9a8e; }
   .llm-list { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
   .llm-list li { display: flex; gap: 11px; font-size: 14px; align-items: flex-start; color: #d6e6dd; }
   .llm-list li svg { width: 16px; height: 16px; color: var(--sage-soft); flex: none; margin-top: 2px; }
@@ -358,7 +358,7 @@
   /* ---------- footer ---------- */
   footer { background: var(--green-deep); color: #b9cec5; padding: 56px 0 30px; }
   .cobrand { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .cobrand-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #7fa394; }
+  .cobrand-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #9dbcae; }
   .cobrand-logo { height: 30px; width: auto; max-width: 220px; display: block; }
   .cobrand-label a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
@@ -409,20 +409,42 @@
 <style>
   /* ---------- LATAM additions ---------- */
   /* partner lockup: Hetero (sponsor) + OneAlphaMed (technology) */
-  .partner-lockup{display:inline-flex;align-items:stretch;gap:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 20px;box-shadow:var(--shadow-sm);margin-bottom:22px;}
+  .partner-lockup{display:inline-flex;align-items:stretch;gap:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 20px;box-shadow:var(--shadow-sm);margin-bottom:6px;}
   .pl-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;}
-  .pl-label{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap;}
+  .pl-label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap;}
   .pl-hetero{height:46px;width:auto;display:block;}
   .pl-oam{height:34px;margin:auto 0;width:auto;display:block;}
   .pl-sep{width:1px;align-self:stretch;background:var(--line);}
   footer .cobrand-logos{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
   footer .cobrand-hetero{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;box-sizing:content-box;display:block;}
-  @media (max-width:420px){.partner-lockup{gap:14px;padding:8px 14px;}.pl-label{font-size:8.5px;}.pl-hetero{height:38px;}.pl-oam{height:26px;}}
+  @media (max-width:420px){.partner-lockup{gap:14px;padding:8px 14px;}.pl-label{font-size:10px;letter-spacing:.03em;}.pl-hetero{height:38px;}.pl-oam{height:26px;}}
+  .macro .m-l{font-size:11px;}
+  /* LATAM guidance */
+  .guides{background:var(--card);border-bottom:1px solid var(--line);}
+  .gl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start;}
+  .gl-side{position:sticky;top:96px;}
+  .gl-side .sec-head{margin-bottom:40px;}
+  .gl-figure{margin:0;padding:28px 0 0;border-top:1px solid var(--line-strong);}
+  .gl-num{font-family:"Newsreader",Georgia,serif;font-size:clamp(64px,7vw,96px);line-height:.9;letter-spacing:-.03em;color:var(--green);font-variant-numeric:tabular-nums;}
+  .gl-figure figcaption{margin-top:14px;font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:38ch;display:grid;gap:10px;}
+  .gl-cite{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.02em;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;}
+  span.gl-cite{text-decoration:none;}
+  .gl-cite:hover{color:var(--green);text-decoration-color:currentColor;}
+  .gl-list{list-style:none;margin:0;padding:0;}
+  .gl-list li{padding:26px 0;border-top:1px solid var(--line);display:grid;gap:10px;}
+  .gl-list li:first-child{border-top:none;padding-top:0;}
+  .gl-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-deep);}
+  .gl-claim{font-family:"Newsreader",Georgia,serif;font-size:21px;line-height:1.35;color:var(--ink);}
+  .gl-apply{font-size:14.5px;line-height:1.55;color:var(--ink-soft);padding:12px 14px;background:var(--mint);border:1px solid var(--mint-deep);border-radius:12px;}
+  .gl-apply b{color:var(--green-deep);font-weight:600;}
+  .gl-note{margin-top:28px;font-size:13.5px;line-height:1.55;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:14px;padding:16px 18px;}
+  @media (max-width:1000px){.gl-grid{grid-template-columns:1fr;gap:44px;}.gl-side{position:static;}}
+  @media (max-width:720px){.gl-claim{font-size:19px;}}
   /* hero cover photo: sits top-right, product card overlaps its lower half */
-  .hero-photo{position:relative;z-index:1;margin:0 0 0 auto;width:64%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:var(--mint);}
+  .hero-photo{position:relative;z-index:1;margin:0 0 0 auto;width:74%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:var(--mint);}
   .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;}
   .hero-photo figcaption{position:absolute;top:12px;right:12px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(14,40,32,.55);padding:4px 8px;border-radius:6px;backdrop-filter:blur(4px);}
-  .hero-photo ~ .chart-card{width:86%;margin-top:-42%;}
+  .hero-photo ~ .chart-card{width:84%;margin-top:-46%;}
   .hero-photo ~ .float-why{top:28px;left:-8px;}
   .foot-bottom [data-k=ft_photo] a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
   @media (max-width:720px){
@@ -430,7 +452,7 @@
     .hero-photo img{object-position:50% 18%;}
     .hero-photo ~ .chart-card{width:100%;margin-top:-56px;}
   }
-  .brand .latam-pill{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;font-weight:600;color:var(--clay-deep);background:#fbeee8;border:1px solid #f1d8ca;padding:2px 7px;border-radius:6px;}
+  .brand .latam-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;font-weight:600;color:#94481c;background:#fbeee8;border:1px solid #f1d8ca;padding:2px 7px;border-radius:6px;}
   footer .brand .latam-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e7b98c;}
   .nav-right{display:flex;align-items:center;gap:12px;}
   .lang-toggle{display:flex;gap:3px;background:var(--mint);border:1px solid var(--mint-deep);border-radius:999px;padding:3px;}
@@ -447,9 +469,21 @@
   .ccard dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
   .ccard dd{margin:0;color:var(--ink-soft);line-height:1.45;}
   .ccard .csm{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:13.5px;}
-  .tier{font-size:11px;margin-left:4px;}
-  .tier-primary{color:var(--green);} .tier-snippet{color:var(--amber-ink);} .tier-unverified{color:var(--clay-deep);}
-  .tier-legend{grid-column:1/-1;font-size:12.5px;color:var(--muted);}
+  .tier{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;box-sizing:border-box;}
+  .tier-primary{background:var(--green);} .tier-snippet{background:linear-gradient(90deg,var(--amber-ink) 50%,transparent 50%);border:1.5px solid var(--amber-ink);} .tier-unverified{border:1.5px solid var(--clay-deep);}
+  .ccard-key{background:var(--paper-warm);border-style:dashed;gap:14px;}
+  .ccard-key h4{font-size:18px;flex:none;}
+  .ccard-key ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px;color:var(--ink-soft);}
+  .ccard-key li{display:flex;align-items:center;gap:10px;} .ccard-key li .tier{margin:0;flex:none;}
+  .ccard-key .key-status{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.5;color:var(--ink-soft);}
+  .ccard-key .key-status b.kl{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:5px;font-weight:500;}
+  ::selection{background:var(--mint-deep);color:var(--green-deep);}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px;}
+  h1,h2,h3{text-wrap:balance;} p,dd,li{text-wrap:pretty;}
+  .t-num,.meal-kcal,.meal-time{font-variant-numeric:tabular-nums;}
+  .trust-inner{flex-direction:column;align-items:flex-start;gap:12px;}
+  .trust-items{gap:12px 20px;width:100%;justify-content:space-between;}
+  @media print{html.anim .reveal{opacity:1;transform:none;transition:none;}}
   .refs{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
   .refs h5{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 10px;}
   .refs ol{margin:0;padding-left:18px;display:grid;gap:7px;font-size:12.5px;color:var(--ink-soft);line-height:1.45;}
@@ -472,6 +506,7 @@
       <a href="#approach" data-k="nav_approach"></a>
       <a href="#how" data-k="nav_how"></a>
       <a href="#countries" data-k="nav_countries"></a>
+      <a href="#guides" data-k="nav_guides"></a>
       <a href="#engine" data-k="nav_engine"></a>
       <a href="#safety" data-k="nav_safety"></a>
     </nav>
@@ -494,7 +529,6 @@
         <span class="pl-sep" aria-hidden="true"></span>
         <span class="pl-item"><span class="pl-label" data-k="pl_tech"></span><img src="images/onealphamed-logo.jpg" width="300" height="93" alt="OneAlphaMed AI" class="pl-oam" /></span>
       </div>
-      <span class="eyebrow reveal" data-k="hero_eyebrow"></span>
       <h1 class="reveal d1" data-k="hero_h1"></h1>
       <p class="lede reveal d2" data-k="hero_lede"></p>
       <div class="hero-cta reveal d3">
@@ -558,7 +592,6 @@
 <section class="block pos" id="approach">
   <div class="wrap pos-grid">
     <div>
-      <span class="eyebrow reveal" data-k="pos_eyebrow"></span>
       <p class="pos-quote reveal d1" style="margin-top:18px;" data-k="pos_quote"></p>
     </div>
     <div class="pos-claims">
@@ -573,7 +606,6 @@
 <section class="block" id="how">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow" data-k="how_eyebrow"></span>
       <h2 data-k="how_h2"></h2>
       <p data-k="how_p"></p>
     </div>
@@ -590,14 +622,32 @@
 <section class="block profile" id="countries">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow" data-k="ct_eyebrow"></span>
       <h2 data-k="ct_h2"></h2>
       <p data-k="ct_p"></p>
     </div>
     <div class="country-cards" id="country-cards"></div>
-    <div class="scope-note reveal">
-      <span class="sn-label" data-k="ct_note_label"></span>
-      <span class="sn-body" data-k="ct_note"></span>
+  </div>
+</section>
+
+<!-- LATAM GUIDANCE -->
+<section class="block guides" id="guides">
+  <div class="wrap gl-grid">
+    <div class="gl-side">
+      <div class="sec-head reveal">
+        <h2 data-k="gl_h2"></h2>
+        <p data-k="gl_p"></p>
+      </div>
+      <figure class="gl-figure reveal d1">
+        <div class="gl-num" id="gl-num"></div>
+        <figcaption>
+          <span id="gl-cap"></span>
+          <a class="gl-cite" href="https://doi.org/10.1080/01635581.2021.2014902" target="_blank" rel="noopener">LASOMO · Fuchs-Tarlovsky V et al. Nutr Cancer 2022;74(7):2479-88</a>
+        </figcaption>
+      </figure>
+    </div>
+    <div>
+      <ul class="gl-list" id="gl-list"></ul>
+      <p class="gl-note reveal" id="gl-note"></p>
     </div>
   </div>
 </section>
@@ -606,7 +656,6 @@
 <section class="block" id="engine">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow" data-k="en_eyebrow"></span>
       <h2 data-k="en_h2"></h2>
       <p data-k="en_p"></p>
     </div>
@@ -640,7 +689,6 @@
 <section class="block outputs" id="outputs">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="eyebrow" style="justify-content:center;" data-k="out_eyebrow"></span>
       <h2 data-k="out_h2"></h2>
       <p data-k="out_p"></p>
     </div>
@@ -677,7 +725,6 @@
 <section class="block profile" id="safety">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow" data-k="sf_eyebrow"></span>
       <h2 data-k="sf_h2"></h2>
       <p data-k="sf_p"></p>
     </div>
@@ -707,7 +754,6 @@
 <!-- CTA -->
 <section class="block cta" id="cta">
   <div class="wrap">
-    <span class="eyebrow reveal" style="justify-content:center;" data-k="cta_eyebrow"></span>
     <h2 class="reveal d1" data-k="cta_h2"></h2>
     <p class="reveal d2" data-k="cta_p"></p>
     <div class="hero-cta reveal d3">
@@ -751,9 +797,9 @@
   </div>
 </footer>
 
-<script src="tool/i18n.js?v=5"></script>
-<script src="tool/countries.js?v=5"></script>
-<script src="tool/data.js?v=5"></script>
-<script src="landing.js?v=5"></script>
+<script src="tool/i18n.js?v=6"></script>
+<script src="tool/countries.js?v=6"></script>
+<script src="tool/data.js?v=6"></script>
+<script src="landing.js?v=6"></script>
 </body>
 </html>
