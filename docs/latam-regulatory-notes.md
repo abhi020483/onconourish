@@ -48,6 +48,9 @@ How the demo applies this: no treat, cure or arrest claim anywhere; a supportive
 - National dietary guidelines: Brazil 2014, Mexico 2025 (2nd ed.), Colombia GABA 2015/16, Argentina GAPA 2016, Peru 2019. These are cited on the landing page only.
 - ICMR (India) has been removed from everything under `/latam/`.
 
+## Imagery
+- Landing cover photo: Magnific free-licence stock ("Senior woman eating front view", real photo, not AI-generated), shown with a "Foto ilustrativa con modelos / com modelos" caption and credited in the footer. Provenance: `latam/images/cover-patient-meal.webp.json`. The model is not a patient; confirm the free licence terms (attribution, no implied endorsement) are acceptable for a pharma-sponsored pitch, or license a premium/editorial image before production.
+
 ## Still needed before production
 1. Local legal sign-off per country: consent mechanism, privacy notice text, hosting and cross-border transfer, and data retention.
 2. SaMD intended-use opinion, above all for the gastric decision-support panel.
