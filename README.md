@@ -22,6 +22,7 @@ the care team before reaching the patient.
 | `index.html` | Client-facing landing/overview page (links to the live tool) |
 | `tool.html` | The live interactive tool (loads the `tool/` sources) |
 | `print.html` | Print-optimised version of the overview |
+| `latam/` | **LATAM version** (ES / PT-BR; MX, CO, AR, PE, BR): own landing `latam/index.html` + tool `latam/tool.html`, bilingual data/engine, country privacy notices. Regulatory status: [`docs/latam-regulatory-notes.md`](./docs/latam-regulatory-notes.md). Tests: `node latam/tests/engine.test.js` |
 | `tool/data.js` | **Editable** config: input options, rules, food & meal library, fortifiers |
 | `tool/engine.js` | Deterministic **calculation tool + suggestion engine** (no AI; fully auditable) |
 | `tool/ui.jsx`, `steps.jsx`, `results.jsx`, `app.jsx` | React UI (wizard, clinician review, plan) |
