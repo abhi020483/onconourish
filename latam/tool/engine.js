@@ -162,6 +162,11 @@ window.ONCO = window.ONCO || {};
     }
     if (!adapted.length) return null;
     const gastric = p.cancerType === "Gastric";
+    // gastric (non-palliative): keep to soft / gastric-friendly dishes whenever ≥2 exist
+    if (gastric && p.gastricPhase !== "advanced") {
+      const gentle = adapted.filter(x => x.d.gastric || x.d.soft);
+      if (gentle.length >= 2) adapted = gentle;
+    }
     const at = calc.nutritional_risk === "AT_RISK";
     adapted.sort((x, y) => scoreDish(y.d, symptoms, diabetes, at, gastric) - scoreDish(x.d, symptoms, diabetes, at, gastric) || y.a.protein - x.a.protein);
     const fresh = adapted.filter(x => !used.has(x.a.id));
@@ -201,10 +206,11 @@ window.ONCO = window.ONCO || {};
     let guard = 0;
     while (meals.length && guard < 9 && (totalK < target * 0.92 || totalP < pTarget * 0.9)) {
       const needP = totalP < pTarget * 0.9;
-      let pool = needP ? avail.filter(f => f.proteinRich) : avail;
+      // protein gap → most protein-dense add-on; energy-only gap → energy add-ons (not protein supplements)
+      let pool = needP ? avail.filter(f => f.proteinRich) : avail.filter(f => !f.proteinRich);
       if (!pool.length) pool = avail;
       if (!pool.length) break;
-      const f = needP ? pool.reduce((a, b) => (b.protein > a.protein ? b : a)) : pool.reduce((a, b) => (b.kcal < a.kcal ? a : b), pool[0]);
+      const f = needP ? pool.reduce((a, b) => (b.protein > a.protein ? b : a)) : pool.reduce((a, b) => (b.kcal > a.kcal ? b : a));
       const main = meals.reduce((a, b) => ((b.fortify || []).length < (a.fortify || []).length ? b : a), meals[0]);
       main.fortify = main.fortify || [];
       main.fortify.push(L(f.name));

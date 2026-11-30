@@ -1,0 +1,23 @@
+/* ===== OncoNourish LATAM — small overrides on the shared tool styles ===== */
+.latam-pill{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;font-weight:600;color:var(--clay-deep);background:var(--rose-bg,#fbeee8);border:1px solid var(--rose-line,#f1d8ca);padding:2px 7px;border-radius:6px;margin-left:8px;align-self:center;}
+.appbar-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+.country-sel{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 10px;font-size:13px;}
+.country-sel select{border:none;background:transparent;font:inherit;font-weight:600;color:var(--ink-soft);padding:4px 2px;width:auto;min-width:0;box-shadow:none;}
+.country-sel select:focus{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px;}
+.appbar .role.lang button{padding:6px 11px;}
+.country-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.country-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;transition:.2s;}
+.country-card:hover{border-color:var(--sage);}
+.country-card.on{border-color:var(--green);background:var(--mint);}
+.country-card .cflag{font-size:24px;line-height:1;}
+.country-card .cname{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.law-note{border:1px solid var(--line);border-left:3px solid var(--green);background:var(--paper-warm,#f1f4ec);border-radius:12px;padding:14px 16px;margin:0 0 18px;font-size:13px;color:var(--ink-soft);display:grid;gap:6px;}
+.law-note .law-h{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:7px;}
+.law-note p{margin:0;line-height:1.5;}
+.pending-tag{justify-self:start;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);padding:2px 8px;border-radius:6px;}
+.est-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;font-style:italic;}
+@media (max-width:720px){
+  .appbar-in{flex-wrap:wrap;}
+  .country-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media print{.appbar,.disclaimer-strip .in svg{display:none;}}

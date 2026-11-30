@@ -92,10 +92,22 @@ for (const lang of ["es", "pt"]) {
     const dish = ONCO.dishes.find(x => x.id === m.id);
     ok(!dish.sweet, "sweet dish in dumping " + m.id);
     ok(!(dish.fibre && !dish.lowFibre), "fibre dish in dumping " + m.id);
+    ok(dish.soft || dish.gastric, "non-gentle dish for gastric post-op " + m.id);
   }
   const g = ONCO.gastricAssessment(p, cc);
   ok(g && g.primary && g.ruleSet.diet_pattern.food_examples.length > 0, "gastric assessment " + lang);
   ok(lang === "pt" ? /Pós/.test(g.ruleSet.label) : /Post/.test(g.ruleSet.label), "gastric label lang " + g.ruleSet.label);
+}
+
+/* 6b. Energy-only gap is not filled with protein supplements (protein stays ≤ 1.4× target) */
+ONCO.lang = "es";
+for (const cu of cuisines) for (const dt of diets) {
+  const p = { ...base, cuisine: cu, dietType: dt, appetite: "reduced", activity: "ambulatory", currentWeight: 70, usualWeight: 72, height: 163 };
+  const cc = ONCO.calc(p);
+  for (let d = 0; d < 3; d++) {
+    const day = ONCO.generateDay(p, cc, d);
+    ok(day.totalP <= cc.targets.protein_g_per_day * 1.4, `protein overshoot ${cu}/${dt} d${d}: ${day.totalP} vs ${cc.targets.protein_g_per_day}`);
+  }
 }
 
 /* 7. suggest() runs and is localised */
