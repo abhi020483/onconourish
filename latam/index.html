@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
 <title>OncoNourish LATAM — Nutrición prescrita por el clínico para pacientes oncológicos</title>
 <meta name="description" content="OncoNourish LATAM: nutrición de soporte prescrita por el clínico para pacientes oncológicos en México, Colombia, Argentina, Perú y Brasil. Demo." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -482,7 +483,9 @@
   h1,h2,h3{text-wrap:balance;} p,dd,li{text-wrap:pretty;}
   .t-num,.meal-kcal,.meal-time{font-variant-numeric:tabular-nums;}
   .trust-inner{flex-direction:column;align-items:flex-start;gap:12px;}
-  .trust-items{gap:12px 20px;width:100%;justify-content:space-between;}
+  .trust-items{display:grid;grid-template-columns:repeat(5,auto);gap:12px 20px;width:100%;justify-content:space-between;}
+  @media (max-width:1180px){.trust-items{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:36px;}}
+  @media (max-width:720px){.trust-items{grid-template-columns:1fr;}}
   @media print{html.anim .reveal{opacity:1;transform:none;transition:none;}}
   .refs{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
   .refs h5{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 10px;}

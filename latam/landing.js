@@ -106,9 +106,9 @@
       apply: ["menús con platos de cuatro cocinas regionales, en el idioma del paciente.", "cardápios com pratos de quatro culinárias regionais, no idioma do paciente."],
       cite: "Cárdenas D et al. Nutr Hosp 2019;36(4):974-980", url: "https://doi.org/10.20960/nh.02701" },
     { tag: ["INCan · México", "INCan · México"],
-      claim: ["En radioterapia pélvica, priorizar los alimentos sobre los suplementos; la glutamina no se recomienda por beneficio no demostrado.", "Na radioterapia pélvica, priorizar os alimentos sobre os suplementos; a glutamina não é recomendada por benefício não demonstrado."],
+      claim: ["En radioterapia abdominopélvica, priorizar los alimentos ricos en antioxidantes y polifenoles sobre los suplementos; la glutamina no se recomienda (sin beneficio claro y de alto costo).", "Na radioterapia abdominopélvica, priorizar alimentos ricos em antioxidantes e polifenóis sobre os suplementos; a glutamina não é recomendada (sem benefício claro e de alto custo)."],
       apply: ["no se sugieren glutamina ni suplementos «antioxidantes»; el plan se construye con comida.", "não se sugerem glutamina nem suplementos «antioxidantes»; o plano é construído com comida."],
-      cite: "Serna-Thomé G et al. Rev Invest Clin 2018;70(3):136-146 (revisión de expertos)", url: "https://doi.org/10.24875/RIC.18002527" }
+      cite: ["Serna-Thomé G et al. Rev Invest Clin 2018;70(3):136-146 (revisión de expertos)", "Serna-Thomé G et al. Rev Invest Clin 2018;70(3):136-146 (revisão de especialistas)"], url: "https://doi.org/10.24875/RIC.18002527" }
   ];
   const CHECK = '<svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SHIELD = '<svg viewBox="0 0 24 24" fill="none"><path d="m9 12 2 2 4-4M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -142,12 +142,12 @@
     document.getElementById("gl-num").textContent = ONCO.fmt(59.1, 1) + " %";
     document.getElementById("gl-cap").textContent = nums(v("gl_cap"));
     document.getElementById("gl-note").innerHTML = nums(v("gl_note"));
-    document.getElementById("gl-list").innerHTML = GUIDES.map(g => `<li>
+    document.getElementById("gl-list").innerHTML = GUIDES.map(g => { const cite = Array.isArray(g.cite) ? g.cite[li] : g.cite; return `<li>
         <span class="gl-tag">${esc(g.tag[li])}</span>
         <p class="gl-claim">${esc(nums(g.claim[li]))}</p>
         <p class="gl-apply"><b>${v("gl_in")}</b> ${esc(nums(g.apply[li]))}</p>
-        ${g.url ? `<a class="gl-cite" href="${g.url}" target="_blank" rel="noopener">${esc(g.cite)}</a>` : `<span class="gl-cite">${esc(g.cite)}</span>`}
-      </li>`).join("");
+        ${g.url ? `<a class="gl-cite" href="${g.url}" target="_blank" rel="noopener">${esc(cite)}</a>` : `<span class="gl-cite">${esc(cite)}</span>`}
+      </li>`; }).join("");
     document.getElementById("refs-list").innerHTML = ONCO.references.map(r => `<li>${esc(r.full)}</li>`).join("");
     document.getElementById("country-cards").innerHTML = ONCO.countryOrder.map(id => {
       const k = ONCO.countries[id];

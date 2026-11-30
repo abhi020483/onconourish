@@ -121,11 +121,11 @@ function App() {
       </header>
       <div className="partner-bar">
         <div className="partner-bar-in">
-          <span>{T("Iniciativa educativa de", "Iniciativa educacional da")}</span>
-          <img src="images/hetero-logo.png" width="254" height="211" alt="Hetero" className="pb-hetero" />
+          <span className="pb-g"><span>{T("Iniciativa educativa de", "Iniciativa educacional da")}</span>
+          <img src="images/hetero-logo.png" width="254" height="211" alt="Hetero" className="pb-hetero" /></span>
           <span className="pb-sep" aria-hidden="true"></span>
-          <span>{T("Tecnología", "Tecnologia")}</span>
-          <img src="images/onealphamed-logo.jpg" width="300" height="93" alt="OneAlphaMed AI" className="pb-oam" />
+          <span className="pb-g"><span>{T("Tecnología", "Tecnologia")}</span>
+          <img src="images/onealphamed-logo.jpg" width="300" height="93" alt="OneAlphaMed AI" className="pb-oam" /></span>
         </div>
       </div>
 

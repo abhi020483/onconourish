@@ -18,12 +18,14 @@
 .est-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;font-style:italic;}
 .partner-bar{background:#fff;border-bottom:1px solid var(--line);}
 .partner-bar-in{max-width:1080px;margin:0 auto;padding:6px 28px;display:flex;align-items:center;justify-content:flex-end;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.partner-bar .pb-g{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
 .partner-bar .pb-hetero{height:26px;width:auto;}
 .partner-bar .pb-oam{height:18px;width:auto;}
 .partner-bar .pb-sep{width:1px;height:18px;background:var(--line);margin:0 4px;}
 @media (max-width:720px){
   .appbar-in{flex-wrap:wrap;}
-  .partner-bar-in{padding:6px 18px;justify-content:center;font-size:9px;gap:7px;}
+  .partner-bar-in{padding:6px 14px;justify-content:center;font-size:9px;gap:6px;letter-spacing:.04em;}
+  .partner-bar .pb-hetero{height:22px;} .partner-bar .pb-oam{height:15px;}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
   .tile{padding:12px 10px;min-width:0;}
   .tile .tn{font-size:24px;}
