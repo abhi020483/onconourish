@@ -101,6 +101,13 @@ function App() {
             <span className="mark"><Ico name="leaf" size={17} style={{ color: "#fff" }} /></span>
             <span>Onco<b>Nourish</b></span><span className="latam-pill">LATAM</span>
           </a>
+          <div className="cobrand-head">
+            <span className="ch-item"><span className="ch-label">{T("Iniciativa educativa de", "Iniciativa educacional da")}</span>
+            <img src="images/hetero-logo.png" width="254" height="211" alt="Hetero" className="ch-hetero" /></span>
+            <span className="ch-sep" aria-hidden="true"></span>
+            <span className="ch-item"><span className="ch-label">{T("Tecnología", "Tecnologia")}</span>
+            <img src="images/onealphamed-logo.png" width="285" height="82" alt="OneAlphaMed AI" className="ch-oam" /></span>
+          </div>
           <div className="appbar-ctl">
             <label className="country-sel" title={T("País", "País")}>
               <span aria-hidden="true">{C.flag}</span>
@@ -119,13 +126,13 @@ function App() {
           </div>
         </div>
       </header>
-      <div className="partner-bar">
+      <div className="partner-bar print-only">
         <div className="partner-bar-in">
           <span className="pb-g"><span>{T("Iniciativa educativa de", "Iniciativa educacional da")}</span>
           <img src="images/hetero-logo.png" width="254" height="211" alt="Hetero" className="pb-hetero" /></span>
           <span className="pb-sep" aria-hidden="true"></span>
           <span className="pb-g"><span>{T("Tecnología", "Tecnologia")}</span>
-          <img src="images/onealphamed-logo.jpg" width="300" height="93" alt="OneAlphaMed AI" className="pb-oam" /></span>
+          <img src="images/onealphamed-logo.png" width="285" height="82" alt="OneAlphaMed AI" className="pb-oam" /></span>
         </div>
       </div>
 

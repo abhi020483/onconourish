@@ -186,8 +186,28 @@
 
   // nav shadow + reveal (same behaviour as the India landing)
   const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
-  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  // section tabs: highlight the section currently under the header
+  const tabs = document.getElementById("nav-tabs");
+  const tabLinks = [...tabs.querySelectorAll("a")];
+  let active = null;
+  const spy = () => {
+    const line = Math.max(nav.getBoundingClientRect().bottom + 48, window.innerHeight * 0.4);
+    let cur = null;
+    tabLinks.forEach(a => { const sec = document.querySelector(a.getAttribute("href")); if (sec && sec.getBoundingClientRect().top <= line) cur = a; });
+    if (cur === active) return;
+    tabLinks.forEach(a => { a.classList.toggle("on", a === cur); if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    active = cur;
+    if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: cur.offsetLeft - (tabs.clientWidth - cur.offsetWidth) / 2, behavior: "smooth" });
+  };
+  let ticking = false;
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", window.scrollY > 8);
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); }
+  };
+  // phones: brand + co-brand row scrolls away, the section tabs stay pinned (no layout shift)
+  const navTop = nav.querySelector(".nav-top");
+  const pin = () => { nav.style.top = window.matchMedia("(max-width:820px)").matches ? -navTop.offsetHeight + "px" : ""; spy(); };
+  pin(); onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", pin);
   document.documentElement.classList.add("anim");
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
