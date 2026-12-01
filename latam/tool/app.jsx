@@ -119,6 +119,15 @@ function App() {
           </div>
         </div>
       </header>
+      <div className="partner-bar">
+        <div className="partner-bar-in">
+          <span className="pb-g"><span>{T("Iniciativa educativa de", "Iniciativa educacional da")}</span>
+          <img src="images/hetero-logo.png" width="254" height="211" alt="Hetero" className="pb-hetero" /></span>
+          <span className="pb-sep" aria-hidden="true"></span>
+          <span className="pb-g"><span>{T("Tecnología", "Tecnologia")}</span>
+          <img src="images/onealphamed-logo.jpg" width="300" height="93" alt="OneAlphaMed AI" className="pb-oam" /></span>
+        </div>
+      </div>
 
       <div className="disclaimer-strip">
         <div className="in"><Ico name="info" size={14} /><span>{T("Solo cuidado de soporte — revisado y aprobado por su equipo de salud. OncoNourish no trata, no cura ni detiene el cáncer. Demostración con casos ficticios.", "Apenas cuidado de suporte — revisado e aprovado pela sua equipe de saúde. O OncoNourish não trata, não cura nem interrompe o câncer. Demonstração com casos fictícios.")}</span></div>
