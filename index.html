@@ -356,6 +356,12 @@
 
   /* ---------- footer ---------- */
   footer { background: var(--green-deep); color: #b9cec5; padding: 56px 0 30px; }
+  .humanband { padding: 46px 0; background: var(--paper-warm); border-top: 1px solid var(--line); }
+  .humanband-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+  .humanband-fig { margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 2; box-shadow: 0 22px 54px rgba(14,89,69,.20); }
+  .humanband-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .humanband-copy h2 { margin: .25em 0 .45em; }
+  @media (max-width: 760px) { .humanband-in { grid-template-columns: 1fr; gap: 24px; } }
   .cobrand { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .cobrand-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #7fa394; }
   .cobrand-logo { height: 30px; width: auto; max-width: 220px; display: block; }
@@ -762,6 +768,21 @@
   </div>
 </section>
 
+<!-- HUMAN BAND -->
+<section class="humanband" aria-label="Patients and families">
+  <div class="wrap humanband-in">
+    <figure class="humanband-fig reveal">
+      <img src="assets/photos/family-meal.jpg" width="1600" height="1068" loading="lazy" decoding="async"
+           alt="An Indian family, including an elderly mother, sharing a home-cooked meal together at the table" />
+    </figure>
+    <div class="humanband-copy">
+      <span class="eyebrow reveal">Nourished, together</span>
+      <h2 class="reveal d1">Food that fits the family table.</h2>
+      <p class="reveal d2">OncoNourish builds plans around familiar, home-cooked meals — so eating well through treatment feels like family life, not a prescription.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="block cta" id="cta">
   <div class="wrap">
@@ -815,7 +836,7 @@
     </div>
     <div class="foot-bottom">
       <span class="mono">© 2026 OncoNourish · Supportive care only · Not a substitute for medical advice</span>
-      <span class="mono">ESPEN · ASCO · ICMR aligned</span>
+      <span class="mono">ESPEN · ASCO · ICMR aligned · Photography via Freepik</span>
     </div>
   </div>
 </footer>
