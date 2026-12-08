@@ -145,6 +145,15 @@
 
   /* hero product card */
   .hero-card-stack { position: relative; }
+  .hero-photo { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 3 / 2; box-shadow: 0 30px 72px rgba(14,89,69,.24); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-card-stack.has-photo .float-why { position: absolute; top: 16px; left: -16px; }
+  .hero-card-stack.has-photo .float-rule { position: absolute; bottom: 18px; right: -16px; }
+  @media (max-width: 860px) {
+    .hero-card-stack.has-photo .float-why,
+    .hero-card-stack.has-photo .float-rule { position: static; display: inline-flex; margin: 10px 8px 0 0; }
+    .hero-photo { aspect-ratio: 3 / 2; }
+  }
   .chart-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 20px;
     box-shadow: var(--shadow-lg); padding: 22px; position: relative; z-index: 2;
@@ -457,41 +466,19 @@
       </div>
     </div>
 
-    <div class="hero-card-stack reveal d2">
+    <div class="hero-card-stack has-photo reveal d2">
+      <figure class="hero-photo">
+        <img src="assets/photos/hero-cover.jpg" width="1400" height="933"
+             alt="A smiling elderly Indian woman enjoying a healthy home-cooked meal of rice, dal and vegetables" />
+      </figure>
       <div class="float-tag float-why">
         <span class="ft-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 16.5h5M10 19.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <div><div class="ft-t">Every rule shows "why"</div><div class="ft-s">ESPEN · ASCO · ICMR</div></div>
       </div>
 
-      <div class="chart-card">
-        <div class="cc-head">
-          <div class="cc-patient">
-            <div class="cc-avatar">AK</div>
-            <div>
-              <div class="cc-name">Anita K.</div>
-              <div class="cc-sub">Breast · Stage II · AC-T</div>
-            </div>
-          </div>
-          <span class="badge-approved">Approved</span>
-        </div>
-        <div class="cc-targets">
-          <div class="target"><div class="t-num">1.4<small> g/kg</small></div><div class="t-label">Protein</div></div>
-          <div class="target"><div class="t-num">1650<small> kcal</small></div><div class="t-label">Energy</div></div>
-          <div class="target"><div class="t-num">2.2<small> L</small></div><div class="t-label">Fluids</div></div>
-        </div>
-        <div class="cc-section-label"><span class="dot" style="background:var(--sage)"></span>Foods to favour</div>
-        <div class="chips">
-          <span class="chip fav">Moong dal</span><span class="chip fav">Paneer</span><span class="chip fav">Curd (lactose-low)</span><span class="chip fav">Ragi</span><span class="chip fav">Banana</span>
-        </div>
-        <div class="cc-section-label"><span class="dot" style="background:var(--clay)"></span>Foods to limit</div>
-        <div class="chips">
-          <span class="chip avoid">Raw salads</span><span class="chip avoid">Street food</span><span class="chip avoid">Grapefruit</span>
-        </div>
-      </div>
-
       <div class="float-tag float-rule">
         <span class="ft-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 4.5 3.2 7.8 8 10 4.8-2.2 8-5.5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><div class="ft-t">Clinician-approved</div><div class="ft-s">gate before patient</div></div>
+        <div><div class="ft-t">Clinician-approved</div><div class="ft-s">before any plan reaches a patient</div></div>
       </div>
     </div>
   </div>
@@ -767,21 +754,6 @@
         </div>
       </aside>
     </div>
-  </div>
-</section>
-
-<!-- HUMAN BAND (elderly) -->
-<section class="humanband alt" aria-label="Eating well through treatment">
-  <div class="wrap humanband-in rev">
-    <div class="humanband-copy">
-      <span class="eyebrow reveal">Eating well, every day</span>
-      <h2 class="reveal d1">Comfort in a familiar meal.</h2>
-      <p class="reveal d2">Plans favour the soft, home-cooked foods patients already love — small, nourishing meals that keep strength up through every cycle of treatment.</p>
-    </div>
-    <figure class="humanband-fig reveal">
-      <img src="assets/photos/elderly-meal.jpg" width="1600" height="1066" loading="lazy" decoding="async"
-           alt="A smiling elderly Indian woman eating a healthy home-cooked thali of rice, dal and vegetables by a sunlit window" />
-    </figure>
   </div>
 </section>
 
