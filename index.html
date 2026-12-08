@@ -362,6 +362,8 @@
   .humanband-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .humanband-copy h2 { margin: .25em 0 .45em; }
   @media (max-width: 760px) { .humanband-in { grid-template-columns: 1fr; gap: 24px; } }
+  .humanband.alt { background: var(--mint); }
+  .humanband-in.rev { grid-template-columns: .9fr 1.1fr; }
   .cobrand { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .cobrand-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #7fa394; }
   .cobrand-logo { height: 30px; width: auto; max-width: 220px; display: block; }
@@ -765,6 +767,21 @@
         </div>
       </aside>
     </div>
+  </div>
+</section>
+
+<!-- HUMAN BAND (elderly) -->
+<section class="humanband alt" aria-label="Eating well through treatment">
+  <div class="wrap humanband-in rev">
+    <div class="humanband-copy">
+      <span class="eyebrow reveal">Eating well, every day</span>
+      <h2 class="reveal d1">Comfort in a familiar meal.</h2>
+      <p class="reveal d2">Plans favour the soft, home-cooked foods patients already love — small, nourishing meals that keep strength up through every cycle of treatment.</p>
+    </div>
+    <figure class="humanband-fig reveal">
+      <img src="assets/photos/elderly-meal.jpg" width="1600" height="1066" loading="lazy" decoding="async"
+           alt="A smiling elderly Indian woman eating a healthy home-cooked thali of rice, dal and vegetables by a sunlit window" />
+    </figure>
   </div>
 </section>
 
