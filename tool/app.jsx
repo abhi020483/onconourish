@@ -69,7 +69,7 @@ function App() {
         <div className="appbar-in">
           <a className="brand" href="index.html" title="Back to overview" style={{ textDecoration: "none", color: "inherit" }}>
             <span className="mark"><Ico name="leaf" size={17} style={{ color: "#fff" }} /></span>
-            Onco<b>Nourish</b>
+            <span>Onco<b>Nourish</b></span>
           </a>
           <div className="role">
             <button className={phase === "wizard" ? "on" : ""} onClick={() => setPhase("wizard")}>Patient intake</button>
